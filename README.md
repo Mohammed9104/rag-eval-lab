@@ -1,11 +1,11 @@
 # rag-eval-lab
 
-A small retrieval-augmented answering system with an evaluation harness that
-actually measures it. The point is not the chatbot: it is the numbers, how they
-were produced, and the decisions they justify.
+A retrieval-augmented answering system over 194 arXiv abstracts, with an
+evaluation harness that measures it.
 
-Every retrieval or generation change in this repo is kept or rejected by the
-eval set, not by how good a demo answer looked once.
+The answering part is deliberately small. What this repo is about is
+measurement: every retrieval or generation change here is kept or rejected by
+the eval set, not by whether one demo answer looked good.
 
 ## What it measures
 
@@ -68,7 +68,7 @@ one average that hides the trade.
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 
-python scripts/fetch_corpus.py          # build data/corpus.jsonl (200 arXiv abstracts)
+python scripts/fetch_corpus.py          # rebuild data/corpus.jsonl (already committed)
 pytest -q
 ```
 
@@ -80,6 +80,36 @@ scripts/            one-off and CLI entry points
 data/corpus.jsonl   the fixed corpus the eval runs against
 tests/              unit tests
 ```
+
+## Design decisions
+
+**Sentence-aligned chunks with overlap.** Fixed token windows cut answers in
+half and make retrieval look worse than the retriever is. Chunks break on
+sentence boundaries, carry the trailing sentences of the previous chunk, and a
+single sentence longer than the limit stays whole instead of being sliced.
+
+**BM25 written here instead of imported.** About sixty lines and no dependency,
+so I can point at the scoring function when someone asks what the baseline
+actually is. It also sets an honest floor: a dense model that cannot beat it is
+not earning its download.
+
+**Two eval tiers, reported separately.** Questions that quote the paper are
+easy and a lexical search wins them outright. Questions written the way a person
+asks, without the paper's vocabulary, are where methods separate. Reporting both
+tiers shows the trade; one averaged number would hide it.
+
+**A test on the eval set itself.** `tests/test_eval_dataset.py` fails if a
+question points at a document that does not exist or if its expected answer does
+not appear in the gold document. A wrong label would quietly corrupt every
+number in the results table, and nothing else would catch it.
+
+**A fixed, committed corpus.** The eval runs offline, scores the same on any
+machine, and swapping the corpus becomes a deliberate change with a fresh run
+instead of silent drift.
+
+**ONNX embeddings instead of torch.** fastembed keeps install size and memory
+small: the full eval builds its index and runs in under a minute on a 1 GB CPU
+box with no GPU.
 
 ## Why a fixed corpus
 
