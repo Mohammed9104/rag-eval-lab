@@ -20,15 +20,36 @@ eval set, not by how good a demo answer looked once.
 Retrieval metrics are computed automatically. `faithfulness` needs a judge
 model, so it is reported separately and the judge prompt ships with the repo.
 
+## The eval set
+
+60 questions over the 194-document corpus, in two tiers:
+
+- **precise** (40): a fact-seeking question that names the thing it is about.
+  This is the easy tier. A lexical baseline can win it, and saying so is the
+  point: a benchmark nobody fails measures nothing.
+- **paraphrase** (20): the same kind of request written the way a person would
+  write it, without the paper's own vocabulary. This is the tier where
+  retrieval methods separate.
+
+Every question is checked by a test: the gold document must exist and the
+expected answer string must appear in it, so a question cannot silently grade
+against something the corpus does not say.
+
 ## Results
 
-Filled in as each stage lands. Nothing here is estimated.
+Measured with `python scripts/run_eval.py`, k=5, 491 chunks. Nothing estimated.
 
-| Run | hit@1 | hit@5 | MRR | citation_acc | faithfulness | answer_contains |
-| --- | --- | --- | --- | --- | --- | --- |
-| BM25 baseline | TBD | TBD | TBD | - | - | - |
-| Dense (bge-small) | TBD | TBD | TBD | - | - | - |
-| Hybrid + rerank | TBD | TBD | TBD | TBD | TBD | TBD |
+| Run | tier | hit@1 | hit@5 | MRR |
+| --- | --- | --- | --- | --- |
+| BM25 | all | 0.917 | 0.967 | 0.936 |
+| BM25 | precise | 1.000 | 1.000 | 1.000 |
+| BM25 | paraphrase | 0.750 | 0.900 | 0.808 |
+
+BM25 saturates the precise tier, as expected for questions that reuse the
+paper's own words. The paraphrase tier is the interesting one: 0.750 hit@1
+leaves real room, and the misses (q41, q46) are the cases where the question
+and the document share almost no vocabulary. That is the gap the next stage
+has to close.
 
 ## Quickstart
 
@@ -58,8 +79,8 @@ machine. Swapping the corpus is a deliberate change with a new eval run.
 ## Roadmap
 
 - [x] Scaffold, CI, packaging
-- [ ] Corpus ingestion and chunking
-- [ ] Eval set and BM25 baseline with numbers
+- [x] Corpus ingestion and chunking
+- [x] Eval set and BM25 baseline with numbers
 - [ ] Dense retrieval and comparison
 - [ ] Grounded generation with citations
 - [ ] Hybrid retrieval, reranking, demo UI

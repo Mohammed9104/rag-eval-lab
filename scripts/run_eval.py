@@ -1,0 +1,100 @@
+"""Run the eval set against a retriever and print a markdown row.
+
+    python scripts/run_eval.py --retriever bm25
+
+Writes per-question detail to results/<retriever>.json so a regression can be
+traced to the questions it broke, not just to a dropped average.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+from rag_eval_lab.bm25 import BM25Index
+from rag_eval_lab.corpus import build_chunks, load_corpus
+from rag_eval_lab.evaluation import load_questions, retrieval_scores
+
+CORPUS = Path("data/corpus.jsonl")
+QUESTIONS = Path("data/eval/questions.jsonl")
+
+
+def bm25_search(chunks, k):
+    index = BM25Index()
+    for chunk in chunks:
+        index.add(chunk.chunk_id, f"{chunk.title}. {chunk.text}")
+    return lambda question: [chunk_id for chunk_id, _ in index.search(question, k=k)]
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--retriever", default="bm25", choices=["bm25"])
+    parser.add_argument("--k", type=int, default=5)
+    parser.add_argument("--out", default=None)
+    args = parser.parse_args()
+
+    docs = load_corpus(CORPUS)
+    chunks = build_chunks(docs)
+    questions = load_questions(QUESTIONS)
+    search = bm25_search(chunks, args.k)
+
+    ranked = [search(question.question) for question in questions]
+    gold = [question.gold_doc_id for question in questions]
+    scores = retrieval_scores(ranked, gold, k=args.k)
+
+    by_tier: dict[str, dict[str, float]] = {}
+    for tier in sorted({question.tier for question in questions}):
+        mask = [index for index, question in enumerate(questions) if question.tier == tier]
+        by_tier[tier] = retrieval_scores(
+            [ranked[index] for index in mask], [gold[index] for index in mask], k=args.k
+        )
+    scores["by_tier"] = by_tier
+
+    detail = []
+    for question, results in zip(questions, ranked):
+        rank = next(
+            (
+                position + 1
+                for position, chunk_id in enumerate(results)
+                if chunk_id.split("#", 1)[0] == question.gold_doc_id
+            ),
+            None,
+        )
+        detail.append(
+            {
+                "qid": question.qid,
+                "question": question.question,
+                "gold_doc_id": question.gold_doc_id,
+                "rank": rank,
+                "top_chunk": results[0] if results else None,
+            }
+        )
+
+    out = Path(args.out or f"results/{args.retriever}.json")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(
+        json.dumps(
+            {"retriever": args.retriever, "k": args.k, "chunks": len(chunks), "scores": scores, "detail": detail},
+            indent=2,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+
+    print(f"{len(chunks)} chunks, {len(questions)} questions, k={args.k}")
+    print("| Run | tier | hit@1 | hit@5 | MRR |")
+    print("| --- | --- | --- | --- | --- |")
+    for name, tier_scores in [("all", scores), *by_tier.items()]:
+        print(
+            f"| {args.retriever} | {name} | {tier_scores['hit@1']:.3f} | "
+            f"{tier_scores[f'hit@{args.k}']:.3f} | {tier_scores['mrr']:.3f} |"
+        )
+    misses = [row["qid"] for row in detail if row["rank"] is None]
+    if misses:
+        print(f"misses: {', '.join(misses)}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
