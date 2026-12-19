@@ -44,12 +44,23 @@ Measured with `python scripts/run_eval.py`, k=5, 491 chunks. Nothing estimated.
 | BM25 | all | 0.917 | 0.967 | 0.936 |
 | BM25 | precise | 1.000 | 1.000 | 1.000 |
 | BM25 | paraphrase | 0.750 | 0.900 | 0.808 |
+| dense (bge-small) | all | 0.917 | 1.000 | 0.956 |
+| dense (bge-small) | precise | 0.925 | 1.000 | 0.963 |
+| dense (bge-small) | paraphrase | 0.900 | 1.000 | 0.942 |
 
 BM25 saturates the precise tier, as expected for questions that reuse the
 paper's own words. The paraphrase tier is the interesting one: 0.750 hit@1
 leaves real room, and the misses (q41, q46) are the cases where the question
-and the document share almost no vocabulary. That is the gap the next stage
-has to close.
+and the document share almost no vocabulary.
+
+Dense retrieval flips the picture. On the paraphrase tier it lifts hit@1 from
+0.750 to 0.900 and MRR from 0.808 to 0.942, and it finds the gold passage in
+the top 5 for every question. On the precise tier it drops from 1.000 to 0.925:
+exact term matching still wins when the question quotes the paper.
+
+Neither retriever wins both tiers, which is the case for combining them. That
+is the next stage, and it has to be judged on both tiers at once rather than on
+one average that hides the trade.
 
 ## Quickstart
 
@@ -81,7 +92,7 @@ machine. Swapping the corpus is a deliberate change with a new eval run.
 - [x] Scaffold, CI, packaging
 - [x] Corpus ingestion and chunking
 - [x] Eval set and BM25 baseline with numbers
-- [ ] Dense retrieval and comparison
+- [x] Dense retrieval and comparison
 - [ ] Grounded generation with citations
 - [ ] Hybrid retrieval, reranking, demo UI
 - [ ] Deployed demo and v0.1

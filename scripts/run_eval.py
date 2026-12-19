@@ -14,6 +14,7 @@ from pathlib import Path
 
 from rag_eval_lab.bm25 import BM25Index
 from rag_eval_lab.corpus import build_chunks, load_corpus
+from rag_eval_lab.dense import DenseIndex
 from rag_eval_lab.evaluation import load_questions, retrieval_scores
 
 CORPUS = Path("data/corpus.jsonl")
@@ -27,9 +28,21 @@ def bm25_search(chunks, k):
     return lambda question: [chunk_id for chunk_id, _ in index.search(question, k=k)]
 
 
+def dense_search(chunks, k):
+    index = DenseIndex()
+    index.build(
+        [chunk.chunk_id for chunk in chunks],
+        [f"{chunk.title}. {chunk.text}" for chunk in chunks],
+    )
+    return lambda question: [chunk_id for chunk_id, _ in index.search(question, k=k)]
+
+
+RETRIEVERS = {"bm25": bm25_search, "dense": dense_search}
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--retriever", default="bm25", choices=["bm25"])
+    parser.add_argument("--retriever", default="bm25", choices=sorted(RETRIEVERS))
     parser.add_argument("--k", type=int, default=5)
     parser.add_argument("--out", default=None)
     args = parser.parse_args()
@@ -37,7 +50,7 @@ def main() -> int:
     docs = load_corpus(CORPUS)
     chunks = build_chunks(docs)
     questions = load_questions(QUESTIONS)
-    search = bm25_search(chunks, args.k)
+    search = RETRIEVERS[args.retriever](chunks, args.k)
 
     ranked = [search(question.question) for question in questions]
     gold = [question.gold_doc_id for question in questions]
