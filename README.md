@@ -62,6 +62,37 @@ Neither retriever wins both tiers, which is the case for combining them. That
 is the next stage, and it has to be judged on both tiers at once rather than on
 one average that hides the trade.
 
+## Answers, not just retrieval
+
+Retrieval scores say whether the right paper was found. They say nothing about
+whether the answer used it. `scripts/run_answer_eval.py` scores the whole
+pipeline: the generator receives the top-k passages, must answer only from them
+and cite a passage id in square brackets, and each citation is checked against
+the gold document.
+
+| Run | tier | citation_accuracy | answer_contains |
+| --- | --- | --- | --- |
+| dense + extractive | all | 0.983 | 0.683 |
+| dense + extractive | paraphrase | 0.950 | 0.500 |
+| dense + extractive | precise | 1.000 | 0.775 |
+| BM25 + extractive | all | 0.883 | 0.633 |
+| BM25 + extractive | paraphrase | 0.650 | 0.300 |
+| BM25 + extractive | precise | 1.000 | 0.800 |
+
+The extractive generator is the floor, and it is deliberately dumb: it answers
+with the retrieved sentence that best matches the question and cites the
+passage it came from. It cites the right paper 98.3% of the time, but it
+reproduces the expected answer string only 68.3% of the time, because it hands
+back a source sentence instead of composing an answer. That gap is exactly what
+a model has to earn, and now there is a number to hold it to.
+
+Two model providers ship behind the same prompt, `gemini` and `ollama`,
+selected with `--generator`. The table above is the key-free baseline; the
+model rows get added with the same script and the same questions.
+
+`faithfulness` is not measured yet: it needs a judge model and a prompt, and
+reporting it before it exists would be worse than leaving it out.
+
 ## Quickstart
 
 ```bash
@@ -123,6 +154,6 @@ machine. Swapping the corpus is a deliberate change with a new eval run.
 - [x] Corpus ingestion and chunking
 - [x] Eval set and BM25 baseline with numbers
 - [x] Dense retrieval and comparison
-- [ ] Grounded generation with citations
+- [x] Grounded generation with citations (extractive baseline; model runs pending a key)
 - [ ] Hybrid retrieval, reranking, demo UI
 - [ ] Deployed demo and v0.1

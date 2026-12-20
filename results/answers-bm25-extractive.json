@@ -1,0 +1,682 @@
+{
+  "summary": {
+    "retriever": "bm25",
+    "generator": "extractive",
+    "questions": 60,
+    "citation_accuracy": 0.8833333333333333,
+    "answer_contains": 0.6333333333333333,
+    "not_found_rate": 0.0
+  },
+  "by_tier": {
+    "paraphrase": {
+      "citation_accuracy": 0.65,
+      "answer_contains": 0.3
+    },
+    "precise": {
+      "citation_accuracy": 1.0,
+      "answer_contains": 0.8
+    }
+  },
+  "rows": [
+    {
+      "qid": "q01",
+      "tier": "precise",
+      "answer": "Multimodal recommender systems enhance collaborative recommendation by exploiting visual and textual content signals, yet item modalities are frequently incomplete in real-world scenarios due to sensor failures, limited annotations and privacy constraints. [2612.19560v1#0]",
+      "cited": [
+        "2612.19560v1#0"
+      ],
+      "citation_correct": true,
+      "answer_correct": true,
+      "not_found": false
+    },
+    {
+      "qid": "q02",
+      "tier": "precise",
+      "answer": "Dedicated retrieval models are often built for morphologically rich, lower-resource languages, on the assumption that off-the-shelf multilingual models serve them poorly. Indonesian is a good test of that assumption. [2612.19664v1#0]",
+      "cited": [
+        "2612.19664v1#0"
+      ],
+      "citation_correct": true,
+      "answer_correct": false,
+      "not_found": false
+    },
+    {
+      "qid": "q03",
+      "tier": "precise",
+      "answer": "We introduce FacetRec, which carries complementary preference facets from historical evidence to candidate ranking. [2612.19766v1#0]",
+      "cited": [
+        "2612.19766v1#0"
+      ],
+      "citation_correct": true,
+      "answer_correct": true,
+      "not_found": false
+    },
+    {
+      "qid": "q04",
+      "tier": "precise",
+      "answer": "Retrieval-augmented generation assumes that language models can use relevant context while rejecting semantically related but non-evidential context. We test both these assumptions as generator-side failures to understand how models bind, compare, and trust evidence across languages. [2612.19806v1#0]",
+      "cited": [
+        "2612.19806v1#0"
+      ],
+      "citation_correct": true,
+      "answer_correct": true,
+      "not_found": false
+    },
+    {
+      "qid": "q05",
+      "tier": "precise",
+      "answer": "To address this gap, we introduce RELEVER, a benchmark formalizing RELation EVidence Retrieval at scale. [2612.19826v1#0]",
+      "cited": [
+        "2612.19826v1#0"
+      ],
+      "citation_correct": true,
+      "answer_correct": true,
+      "not_found": false
+    },
+    {
+      "qid": "q06",
+      "tier": "precise",
+      "answer": "During reinforcement learning (RL) alignment of end-to-end generative recommenders, however, low signal-to-noise ratios and sparse rewards limit the gains from RL. [2612.19841v1#0]",
+      "cited": [
+        "2612.19841v1#0"
+      ],
+      "citation_correct": true,
+      "answer_correct": true,
+      "not_found": false
+    },
+    {
+      "qid": "q07",
+      "tier": "precise",
+      "answer": "We propose QoSkill, a quality-of-service (QoS)-aware agent architecture that connects Skill selection and execution through updatable use bindings. Completing complex tasks with large language model (LLM) agents requires turning reusable capabilities into reliable results with efficient resource use. [2612.19887v1#0]",
+      "cited": [
+        "2612.19887v1#0"
+      ],
+      "citation_correct": true,
+      "answer_correct": true,
+      "not_found": false
+    },
+    {
+      "qid": "q08",
+      "tier": "precise",
+      "answer": "We introduce MIMIC-XQ, a six-route benchmark containing 7,883 questions over MIMIC-IV and MIMIC-IV-Note, with executable gold programs and verified answers. Clinical questions often require evidence from structured tables and unstructured notes, yet existing natural-language interfaces usually treat SQL generation and text retrieval as separate tasks. [2612.20006v1#0]",
+      "cited": [
+        "2612.20006v1#0"
+      ],
+      "citation_correct": true,
+      "answer_correct": true,
+      "not_found": false
+    },
+    {
+      "qid": "q09",
+      "tier": "precise",
+      "answer": "We present HAB, a benchmark of 434 real-world Arduino projects with standardized intents and hardware annotations, and HAB-REF, a six-stage reference pipeline that exposes intermediate grounding decisions. [2612.20014v1#0]",
+      "cited": [
+        "2612.20014v1#0"
+      ],
+      "citation_correct": true,
+      "answer_correct": true,
+      "not_found": false
+    },
+    {
+      "qid": "q10",
+      "tier": "precise",
+      "answer": "Casual queries against formal documents lower nDCG@10, the quality of the top ten results, in 40 of 44 collection-model pairs, and concentrate results on a few hub documents in 36; the reverse mismatch does neither. Dense retrievers increasingly search formal text written by language models, while people search in their own casual words. [2612.20045v1#0]",
+      "cited": [
+        "2612.20045v1#0"
+      ],
+      "citation_correct": true,
+      "answer_correct": false,
+      "not_found": false
+    },
+    {
+      "qid": "q11",
+      "tier": "precise",
+      "answer": "We introduce HighSchoolBench, a multimodal benchmark of 9,856 authentic multiple-choice and open-ended questions from 24 Grades 9--12 assessments and competitions across 11 subjects. [2612.20086v1#0]",
+      "cited": [
+        "2612.20086v1#0"
+      ],
+      "citation_correct": true,
+      "answer_correct": true,
+      "not_found": false
+    },
+    {
+      "qid": "q12",
+      "tier": "precise",
+      "answer": "LLM assistants retrieve a few lines from a growing conversation history for each reply, but the memory a request needs is often relevant through an implication rather than through shared content, so retrievers that rank by similarity miss it. On the method side, retrievers that encode the request and each memory apart miss links that appear only when both are read together, while rerankers run a full LLM pass per memory. [2612.20088v1#0]",
+      "cited": [
+        "2612.20088v1#0"
+      ],
+      "citation_correct": true,
+      "answer_correct": true,
+      "not_found": false
+    },
+    {
+      "qid": "q13",
+      "tier": "precise",
+      "answer": "Our earlier study, GEO at Scale (arXiv:2606.20065), measured 102,025 such answers from five AI engines and found global brands named in 73% of unbranded answers and niche brands in 11%. [2612.20318v1#0]",
+      "cited": [
+        "2612.20318v1#0"
+      ],
+      "citation_correct": true,
+      "answer_correct": true,
+      "not_found": false
+    },
+    {
+      "qid": "q14",
+      "tier": "precise",
+      "answer": "Degradis is, to our knowledge, the first OCR-calibrated benchmark for visual document retrieval, applying 12 corruption types at four severities on the same 13,551 pages: ten ViDoRe V1 subsets, two harder financial subsets (5,222 pages) and 1,600 generated look-alike pages. [2612.20428v1#0]",
+      "cited": [
+        "2612.20428v1#0"
+      ],
+      "citation_correct": true,
+      "answer_correct": true,
+      "not_found": false
+    },
+    {
+      "qid": "q15",
+      "tier": "precise",
+      "answer": "We present a GraphRAG architecture that pairs each served response with a digitally signed Verifiable Inference Receipt. [2612.20492v1#0]",
+      "cited": [
+        "2612.20492v1#0"
+      ],
+      "citation_correct": true,
+      "answer_correct": true,
+      "not_found": false
+    },
+    {
+      "qid": "q16",
+      "tier": "precise",
+      "answer": "In this paper, we present AspectRank, a framework that enriches product ranking with purpose-aware ratings derived from large language model (LLM) annotations of user reviews. We collect a dataset of 50,949 reviews covering 4,834 products from major e-commerce platforms. [2612.20691v1#0]",
+      "cited": [
+        "2612.20691v1#0"
+      ],
+      "citation_correct": true,
+      "answer_correct": true,
+      "not_found": false
+    },
+    {
+      "qid": "q17",
+      "tier": "precise",
+      "answer": "Beyond limited reproducibility, the authors found that progress in the field was largely hampered by experimental designs in which newly proposed models were compared against weak or insufficiently tuned baselines. In 2019, an alarming reproducibility study of then-recent recommendation models identified major shortcomings in common research practices. [2612.20728v1#0]",
+      "cited": [
+        "2612.20728v1#0"
+      ],
+      "citation_correct": true,
+      "answer_correct": true,
+      "not_found": false
+    },
+    {
+      "qid": "q18",
+      "tier": "precise",
+      "answer": "Per-label class weights are a common remedy for imbalance in one-vs-rest top-$K$ rankers; the textbook inverse reads a weight as a shift of $\\ln w_j$ in each label's log-odds. [2612.20772v1#0]",
+      "cited": [
+        "2612.20772v1#0"
+      ],
+      "citation_correct": true,
+      "answer_correct": true,
+      "not_found": false
+    },
+    {
+      "qid": "q19",
+      "tier": "precise",
+      "answer": "Agentic retrieval-augmented generation trains large language models to act as search agents that iteratively decide when and what to retrieve. These agents must operate with imperfect retrieval systems. [2612.20834v1#0]",
+      "cited": [
+        "2612.20834v1#0"
+      ],
+      "citation_correct": true,
+      "answer_correct": true,
+      "not_found": false
+    },
+    {
+      "qid": "q20",
+      "tier": "precise",
+      "answer": "However, existing quantization methods optimize purely pointwise reconstruction objectives, entirely ignoring the pairwise relational topology between items that is fundamental to recommendation quality. [2612.20909v2#0]",
+      "cited": [
+        "2612.20909v2#0"
+      ],
+      "citation_correct": true,
+      "answer_correct": false,
+      "not_found": false
+    },
+    {
+      "qid": "q21",
+      "tier": "precise",
+      "answer": "However, such methods are prone to an early-score lock-in phenomenon: features favored during early optimization become entrenched through representation co-adaptation, preventing informative but initially underestimated features from recovering their utility. Feature selection is a critical step for optimizing large-scale deep recommendation systems. [2612.20940v1#0]",
+      "cited": [
+        "2612.20940v1#0"
+      ],
+      "citation_correct": true,
+      "answer_correct": true,
+      "not_found": false
+    },
+    {
+      "qid": "q22",
+      "tier": "precise",
+      "answer": "This study evaluated whether local, parameter-efficient fine-tuning improves alignment with course-defined Input, Output, Preconditions, and Postconditions and examined student perceptions of the resulting learning support. Fine-tuning was conducted on an Apple M1 Pro computer with 16 GB of unified memory, and the adapted model was deployed as a Program Specification Knowledge Base within the Canvas-integrated Ask ME assistant. [2612.20965v1#0]",
+      "cited": [
+        "2612.20965v1#0"
+      ],
+      "citation_correct": true,
+      "answer_correct": true,
+      "not_found": false
+    },
+    {
+      "qid": "q23",
+      "tier": "precise",
+      "answer": "We introduce Retrieval Over Audio using latent Sparse Terms, a post-hoc method that extracts a shared sparse vocabulary from a frozen audio-text encoder. Text-to-audio event retrieval matches natural-language queries against audio recordings. [2612.20996v1#0]",
+      "cited": [
+        "2612.20996v1#0"
+      ],
+      "citation_correct": true,
+      "answer_correct": false,
+      "not_found": false
+    },
+    {
+      "qid": "q24",
+      "tier": "precise",
+      "answer": "We evaluate agents built with Archi, an open-source framework for operational AI agents in scientific computing, across three deployments. AI agents are increasingly deployed for operations in scientific computing facilities, but how accurate they are, and which design choices matter, is rarely measured. [2612.21129v1#0]",
+      "cited": [
+        "2612.21129v1#0"
+      ],
+      "citation_correct": true,
+      "answer_correct": true,
+      "not_found": false
+    },
+    {
+      "qid": "q25",
+      "tier": "precise",
+      "answer": "We introduce an unsupervised method for mining copy-transform rules in the Voynich manuscript. [2612.21159v1#0]",
+      "cited": [
+        "2612.21159v1#0"
+      ],
+      "citation_correct": true,
+      "answer_correct": true,
+      "not_found": false
+    },
+    {
+      "qid": "q26",
+      "tier": "precise",
+      "answer": "ReadRec appends learned readouts to the history prompt. [2612.21451v1#0]",
+      "cited": [
+        "2612.21451v1#0"
+      ],
+      "citation_correct": true,
+      "answer_correct": true,
+      "not_found": false
+    },
+    {
+      "qid": "q27",
+      "tier": "precise",
+      "answer": "Retrieving legal sources supporting a query is a problem of relevance rather than similarity. The correct source supplies a specific proposition required by the query. [2612.21490v1#0]",
+      "cited": [
+        "2612.21490v1#0"
+      ],
+      "citation_correct": true,
+      "answer_correct": true,
+      "not_found": false
+    },
+    {
+      "qid": "q28",
+      "tier": "precise",
+      "answer": "Grounded in economic habit-formation theory, where past consumption accumulates into a habit stock that shapes current utility, we propose HabitSim, a habit-aware LLM user simulator. The emergence of Large Language Models (LLMs) has made user simulation a promising paradigm for evaluating recommendation strategies without costly online experiments. [2612.21573v1#0]",
+      "cited": [
+        "2612.21573v1#0"
+      ],
+      "citation_correct": true,
+      "answer_correct": true,
+      "not_found": false
+    },
+    {
+      "qid": "q29",
+      "tier": "precise",
+      "answer": "Existing disk-based ANNS systems then spend most I/Os fetching on-disk full-precision vectors of candidates already discovered, which lowers throughput and raises latency. RevANN keeps vectors in DRAM and packs the adjacency lists of nearby vectors into shared SSD pages. [2612.21696v1#0]",
+      "cited": [
+        "2612.21696v1#0"
+      ],
+      "citation_correct": true,
+      "answer_correct": true,
+      "not_found": false
+    },
+    {
+      "qid": "q30",
+      "tier": "precise",
+      "answer": "To address these two limitations, we propose PerVRA, a VLM-based recommendation model consisting of a Personalized Visual Representation Learning (PVRL) module and a Personalized Multimodal Alignment (PMA) module. [2612.21787v1#2]",
+      "cited": [
+        "2612.21787v1#2"
+      ],
+      "citation_correct": true,
+      "answer_correct": false,
+      "not_found": false
+    },
+    {
+      "qid": "q31",
+      "tier": "precise",
+      "answer": "Multimodal Document Understanding (MDU) requires grounding answers in documents spanning hundreds of pages with dense text and complex layouts. Current approaches, ranging from one-shot retrieval to iterative RAG, struggle to navigate this massive information space, often falling into a Paradox of Path Length: extending cross-modal reasoning chains to bridge semantic gaps leads to information dispersion and the propagation of local retrieval failures. [2612.21852v1#0]",
+      "cited": [
+        "2612.21852v1#0"
+      ],
+      "citation_correct": true,
+      "answer_correct": true,
+      "not_found": false
+    },
+    {
+      "qid": "q32",
+      "tier": "precise",
+      "answer": "We introduce MapSearchBench, a real-world benchmark built from anonymized user interactions collected from a large-scale commercial map application. Online map search is moving beyond keyword retrieval toward conversational and agentic interaction, where users express spatial constraints, local-service needs, and multi-step planning intents in natural language. [2612.21859v1#0]",
+      "cited": [
+        "2612.21859v1#0"
+      ],
+      "citation_correct": true,
+      "answer_correct": true,
+      "not_found": false
+    },
+    {
+      "qid": "q33",
+      "tier": "precise",
+      "answer": "By jointly enhancing transition pattern memorization and generalization, TMGRec outperforms 26 baselines across 4 datasets, achieving a 26.4% relative gain in N@10 over the strongest baseline. [2612.21865v1#1]",
+      "cited": [
+        "2612.21865v1#1"
+      ],
+      "citation_correct": true,
+      "answer_correct": true,
+      "not_found": false
+    },
+    {
+      "qid": "q34",
+      "tier": "precise",
+      "answer": "On three held-out fictional worlds of 1,000 passages each, reserving the best path in a graph extracted from text raises complete multi-hop evidence recovery from 14.6% to 88.5%. [2612.21944v1#0]",
+      "cited": [
+        "2612.21944v1#0"
+      ],
+      "citation_correct": true,
+      "answer_correct": true,
+      "not_found": false
+    },
+    {
+      "qid": "q35",
+      "tier": "precise",
+      "answer": "Floor plan similarity supports an important architectural task: finding relevant precedents that can inform emerging, AI-assisted workflows for design, comparison, and adaptation. Yet architectural similarity is difficult to define computationally, because plans may resemble one another in shape, spatial organization, function, or other design qualities. [2612.22387v1#0]",
+      "cited": [
+        "2612.22387v1#0"
+      ],
+      "citation_correct": true,
+      "answer_correct": true,
+      "not_found": false
+    },
+    {
+      "qid": "q36",
+      "tier": "precise",
+      "answer": "We present an end-to-end, production-deployed system for improving search relevance in Etsy's two-sided marketplace using human-aligned multimodal large language models (LLMs). [2612.22527v1#0]",
+      "cited": [
+        "2612.22527v1#0"
+      ],
+      "citation_correct": true,
+      "answer_correct": true,
+      "not_found": false
+    },
+    {
+      "qid": "q37",
+      "tier": "precise",
+      "answer": "Brands are now audited by asking generative engines questions and counting which names the answers contain, but such audits lack a structure that says which questions to ask, which may be treated as the same question, and at which level of aggregation a number can be trusted. [2612.22548v1#0]",
+      "cited": [
+        "2612.22548v1#0"
+      ],
+      "citation_correct": true,
+      "answer_correct": false,
+      "not_found": false
+    },
+    {
+      "qid": "q38",
+      "tier": "precise",
+      "answer": "We investigate a novel collaborative filtering bandit algorithm using neighborhood-based aggregation. Our method determines pairwise user similarities from past interactions and uses them to personalize the predictions of an adapted (contextual) bandit algorithm. [2612.22584v1#0]",
+      "cited": [
+        "2612.22584v1#0"
+      ],
+      "citation_correct": true,
+      "answer_correct": false,
+      "not_found": false
+    },
+    {
+      "qid": "q39",
+      "tier": "precise",
+      "answer": "We present two retrieval strategies over shared visual, caption, OCR, and ASR indexes. Hardware Adaptive Multimodal Retrieval (HAMR) supports CPU and GPU configurations with optional vision-language reranking. [2612.22728v1#0]",
+      "cited": [
+        "2612.22728v1#0"
+      ],
+      "citation_correct": true,
+      "answer_correct": true,
+      "not_found": false
+    },
+    {
+      "qid": "q40",
+      "tier": "precise",
+      "answer": "Ordered multimodal event retrieval asks for one video and one keyframe per event of a query, in the order in which the events are described, where each event may be characterized by visual content, on-screen text or speech. Existing temporal alignment methods score events by visual similarity only, so an event defined by a caption or a spoken phrase cannot be represented, and they align per-event candidates, so one weakly retrieved event can discard the correct video. [2612.22770v1#0]",
+      "cited": [
+        "2612.22770v1#0"
+      ],
+      "citation_correct": true,
+      "answer_correct": false,
+      "not_found": false
+    },
+    {
+      "qid": "q41",
+      "tier": "paraphrase",
+      "answer": "An LLM judge given only a behavioural record of each search session, without any explicit user input, agrees with participants' gold labels at a Quadratic Weighted Kappa (QWK) of 0.484, with similar agreement across three different task types. AI-generated summaries placed above the organic results, such as NAVER's AI Briefing (AIB), let searchers find an answer without clicking. [2612.28886v1#0]",
+      "cited": [
+        "2612.28886v1#0"
+      ],
+      "citation_correct": false,
+      "answer_correct": false,
+      "not_found": false
+    },
+    {
+      "qid": "q42",
+      "tier": "paraphrase",
+      "answer": "Short-video search pre-ranking must score thousands of candidate videos per query under strict latency constraints. [2612.22932v1#0]",
+      "cited": [
+        "2612.22932v1#0"
+      ],
+      "citation_correct": true,
+      "answer_correct": false,
+      "not_found": false
+    },
+    {
+      "qid": "q43",
+      "tier": "paraphrase",
+      "answer": "The manual analysis of pen flourishing in medieval manuscripts is a time-intensive task that becomes increasingly difficult to sustain as digitization efforts expand the volume of accessible historical material. [2612.23094v1#0]",
+      "cited": [
+        "2612.23094v1#0"
+      ],
+      "citation_correct": true,
+      "answer_correct": false,
+      "not_found": false
+    },
+    {
+      "qid": "q44",
+      "tier": "paraphrase",
+      "answer": "Hybrid language models pair a few softmax-attention layers (reading a full KV cache) with many linear-attention layers that keep a fixed-size recurrent state and, in several architectures, a short causal convolution buffer (the conv window). [2612.28608v1#0]",
+      "cited": [
+        "2612.28608v1#0"
+      ],
+      "citation_correct": false,
+      "answer_correct": false,
+      "not_found": false
+    },
+    {
+      "qid": "q45",
+      "tier": "paraphrase",
+      "answer": "Retrieving a relevant page alone tells us little about which steps the answer covers or how many tokens the agent used. Developer-support agents must find product documentation and explain the conditions and steps needed to resolve a question. [2612.23599v1#0]",
+      "cited": [
+        "2612.23599v1#0"
+      ],
+      "citation_correct": true,
+      "answer_correct": false,
+      "not_found": false
+    },
+    {
+      "qid": "q46",
+      "tier": "paraphrase",
+      "answer": "An instruction-tuned Gemma 2 2B model was adapted using Low-Rank Adaptation (LoRA) and a dataset of 3,000 instruction-response instances covering summation and counting patterns (2,700 training; 300 validation). [2612.20965v1#0]",
+      "cited": [
+        "2612.20965v1#0"
+      ],
+      "citation_correct": false,
+      "answer_correct": false,
+      "not_found": false
+    },
+    {
+      "qid": "q47",
+      "tier": "paraphrase",
+      "answer": "Low-dimensional structure in language-model alone does not determine how much of a language model's width is needed to preserve its predictions. [2612.28600v1#0]",
+      "cited": [
+        "2612.28600v1#0"
+      ],
+      "citation_correct": false,
+      "answer_correct": false,
+      "not_found": false
+    },
+    {
+      "qid": "q48",
+      "tier": "paraphrase",
+      "answer": "Finding other photographs of the same building or place in a historical archives supports metadata enrichment and search. This is usually treated as instance-level image retrieval and solved with a single model which generates an image embedding trained to match the same place across viewpoints. [2612.23898v2#0]",
+      "cited": [
+        "2612.23898v2#0"
+      ],
+      "citation_correct": true,
+      "answer_correct": true,
+      "not_found": false
+    },
+    {
+      "qid": "q49",
+      "tier": "paraphrase",
+      "answer": "Existing rule-based editing approaches preserve gameplay fidelity but offer limited personalization and diversity, whereas directly generating video ads may introduce hallucinated game visuals and mechanics, potentially misleading users. To balance these objectives, we introduce a hybrid generation paradigm that combines personalized generative hooks with authentic gameplay footage, enabling engaging, interest-aligned advertising without compromising gameplay fidelity. [2612.23903v1#0]",
+      "cited": [
+        "2612.23903v1#0"
+      ],
+      "citation_correct": true,
+      "answer_correct": true,
+      "not_found": false
+    },
+    {
+      "qid": "q50",
+      "tier": "paraphrase",
+      "answer": "Each training record reveals $R\\ge2$ of its $p$ positives uniformly at random, with $R$ drawn independently. We learn one ranking of $n$ items from $m$ independent records and evaluate average precision (AP) on a new record. [2612.24073v2#0]",
+      "cited": [
+        "2612.24073v2#0"
+      ],
+      "citation_correct": true,
+      "answer_correct": true,
+      "not_found": false
+    },
+    {
+      "qid": "q51",
+      "tier": "paraphrase",
+      "answer": "During aircraft turnaround, airport partners need to know which operations can proceed, which resources they require, and what evidence confirms that their prerequisites have been met. We present the Airport Information Semantic Scheme (AISS), an OWL ontology that represents ground operations, their dependencies and resource requirements, and the sources that report events. [2612.24231v1#0]",
+      "cited": [
+        "2612.24231v1#0"
+      ],
+      "citation_correct": true,
+      "answer_correct": true,
+      "not_found": false
+    },
+    {
+      "qid": "q52",
+      "tier": "paraphrase",
+      "answer": "Scientific agents may retrieve the right formula yet overlook a tool that supplies a missing input, especially when the tool comes from another field and uses different terminology. [2612.24405v1#0]",
+      "cited": [
+        "2612.24405v1#0"
+      ],
+      "citation_correct": true,
+      "answer_correct": false,
+      "not_found": false
+    },
+    {
+      "qid": "q53",
+      "tier": "paraphrase",
+      "answer": "The generated descriptions are subsequently encoded by state-of-the-art retrieval models, such as OpenCLIP, to perform image retrieval against images in the collection. [2612.24609v1#1]",
+      "cited": [
+        "2612.24609v1#1"
+      ],
+      "citation_correct": true,
+      "answer_correct": false,
+      "not_found": false
+    },
+    {
+      "qid": "q54",
+      "tier": "paraphrase",
+      "answer": "Job advertisements, resumes, and course descriptions often contain implicit, ambiguous, or inconsistent references to skills, making competency matching difficult at scale. First, large language models enrich job and training documents with concepts from the European Skills, Competences, Qualifications and Occupations classification. [2612.24647v1#0]",
+      "cited": [
+        "2612.24647v1#0"
+      ],
+      "citation_correct": true,
+      "answer_correct": false,
+      "not_found": false
+    },
+    {
+      "qid": "q55",
+      "tier": "paraphrase",
+      "answer": "A growing difference between open and protected scores in a vector search audit can arise because access permissions become easier to predict from the original embeddings. [2612.28824v1#0]",
+      "cited": [
+        "2612.28824v1#0"
+      ],
+      "citation_correct": false,
+      "answer_correct": false,
+      "not_found": false
+    },
+    {
+      "qid": "q56",
+      "tier": "paraphrase",
+      "answer": "A growing body of work shows that retrievers also score documents by how they are written or presented, a tendency we call form bias. Retrievers decide which documents reach a user or a language model in search and retrieval-augmented generation (RAG). [2612.24877v1#0]",
+      "cited": [
+        "2612.24877v1#0"
+      ],
+      "citation_correct": true,
+      "answer_correct": true,
+      "not_found": false
+    },
+    {
+      "qid": "q57",
+      "tier": "paraphrase",
+      "answer": "A memory plugin inside another agent's harness does not own the transcript: the host replays, retries, merges and restarts it. [2612.25039v1#0]",
+      "cited": [
+        "2612.25039v1#0"
+      ],
+      "citation_correct": true,
+      "answer_correct": false,
+      "not_found": false
+    },
+    {
+      "qid": "q58",
+      "tier": "paraphrase",
+      "answer": "To bridge this gap, we unify retrieval, ranking, and document selection under a single Query-Specific Rubric. [2612.29115v1#0]",
+      "cited": [
+        "2612.29115v1#0"
+      ],
+      "citation_correct": false,
+      "answer_correct": false,
+      "not_found": false
+    },
+    {
+      "qid": "q59",
+      "tier": "paraphrase",
+      "answer": "Experimental results show that although modern LLMs can generate fluent responses, many models still exhibit limitations in domain specificity, factual consistency, and safety-critical reasoning. [2612.28533v1#2]",
+      "cited": [
+        "2612.28533v1#2"
+      ],
+      "citation_correct": false,
+      "answer_correct": false,
+      "not_found": false
+    },
+    {
+      "qid": "q60",
+      "tier": "paraphrase",
+      "answer": "In this work, we examine how sentence-level filtering methods applied to retrieved passages affect answer generation in uncertainty-based adaptive RAG for multi-hop question answering. We compare two filtering approaches: within-passage sentence filtering (WPSF), which filters sentences within each retrieved passage independently and passes all filtered passages to the LLM, and cross-passage sentence filtering (CPSF), which selects the most relevant sentences globally across all retrieved passages and passes a single fused passage to the LLM. [2612.25581v1#0]",
+      "cited": [
+        "2612.25581v1#0"
+      ],
+      "citation_correct": true,
+      "answer_correct": true,
+      "not_found": false
+    }
+  ]
+}
