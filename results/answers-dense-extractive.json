@@ -4,7 +4,7 @@
     "generator": "extractive",
     "questions": 60,
     "citation_accuracy": 0.9166666666666666,
-    "answer_contains": 0.6666666666666666,
+    "answer_contains": 0.6333333333333333,
     "not_found_rate": 0.03333333333333333
   },
   "by_tier": {
@@ -14,7 +14,7 @@
     },
     "precise": {
       "citation_accuracy": 0.925,
-      "answer_contains": 0.7
+      "answer_contains": 0.65
     }
   },
   "rows": [
@@ -204,7 +204,7 @@
     {
       "qid": "q18",
       "tier": "precise",
-      "answer": "Per-label class weights are a common remedy for imbalance in one-vs-rest top-$K$ rankers; the textbook inverse reads a weight as a shift of $\\ln w_j$ in each label's log-odds. A self-registered audit compared each weighted ranker, from both starts, with an unweighted twin tuned and calibrated alike, in seven settings and one untuned Instacart cell, on five overlapping subsamples of one training set. [2612.20772v1#0]",
+      "answer": "Per-label class weights are a common remedy for imbalance in one-vs-rest top-$K$ rankers; the textbook inverse reads a weight as a shift of $\\ln w_j$ in each label's log-odds. [2612.20772v1#0]",
       "cited": [
         "2612.20772v1#0"
       ],
@@ -347,12 +347,12 @@
     {
       "qid": "q31",
       "tier": "precise",
-      "answer": "Multimodal Document Understanding (MDU) requires grounding answers in documents spanning hundreds of pages with dense text and complex layouts. Current approaches, ranging from one-shot retrieval to iterative RAG, struggle to navigate this massive information space, often falling into a Paradox of Path Length: extending cross-modal reasoning chains to bridge semantic gaps leads to information dispersion and the propagation of local retrieval failures. [2612.21852v1#0]",
+      "answer": "Multimodal Document Understanding (MDU) requires grounding answers in documents spanning hundreds of pages with dense text and complex layouts. [2612.21852v1#0]",
       "cited": [
         "2612.21852v1#0"
       ],
       "citation_correct": true,
-      "answer_correct": true,
+      "answer_correct": false,
       "not_found": false
     },
     {
@@ -413,12 +413,12 @@
     {
       "qid": "q37",
       "tier": "precise",
-      "answer": "Brands are now audited by asking generative engines questions and counting which names the answers contain, but such audits lack a structure that says which questions to ask, which may be treated as the same question, and at which level of aggregation a number can be trusted. We propose the query tree for this purpose: semantic business levels at the top, data-driven facet levels below them, and groups of interchangeable phrasings at the leaves, together with its measurement theory. [2612.22548v1#0]",
+      "answer": "Brands are now audited by asking generative engines questions and counting which names the answers contain, but such audits lack a structure that says which questions to ask, which may be treated as the same question, and at which level of aggregation a number can be trusted. [2612.22548v1#0]",
       "cited": [
         "2612.22548v1#0"
       ],
       "citation_correct": true,
-      "answer_correct": true,
+      "answer_correct": false,
       "not_found": false
     },
     {
@@ -446,7 +446,7 @@
     {
       "qid": "q40",
       "tier": "precise",
-      "answer": "Ordered multimodal event retrieval asks for one video and one keyframe per event of a query, in the order in which the events are described, where each event may be characterized by visual content, on-screen text or speech. Existing temporal alignment methods score events by visual similarity only, so an event defined by a caption or a spoken phrase cannot be represented, and they align per-event candidates, so one weakly retrieved event can discard the correct video. [2612.22770v1#0]",
+      "answer": "Ordered multimodal event retrieval asks for one video and one keyframe per event of a query, in the order in which the events are described, where each event may be characterized by visual content, on-screen text or speech. [2612.22770v1#0]",
       "cited": [
         "2612.22770v1#0"
       ],
@@ -457,7 +457,7 @@
     {
       "qid": "q41",
       "tier": "paraphrase",
-      "answer": "To achieve these results, we pair decision rerankers with BlitzRank++, our enhanced version of the BlitzRank scheduling algorithm, which adaptively selects candidate subsets and uses score gaps and a cycle-breaking margin to resolve conflicting comparisons while preserving near ties. Across all six decision models, graded scoring outperforms yes/no scoring and setwise choice at every common tested window size; grading candidates in shared context generally outperforms isolated grading, while pairwise choice can approach graded scoring's effectiveness but costs significantly more. [2612.22833v1#1]",
+      "answer": "To achieve these results, we pair decision rerankers with BlitzRank++, our enhanced version of the BlitzRank scheduling algorithm, which adaptively selects candidate subsets and uses score gaps and a cycle-breaking margin to resolve conflicting comparisons while preserving near ties. [2612.22833v1#1]",
       "cited": [
         "2612.22833v1#1"
       ],
@@ -556,7 +556,7 @@
     {
       "qid": "q50",
       "tier": "paraphrase",
-      "answer": "A self-registered audit compared each weighted ranker, from both starts, with an unweighted twin tuned and calibrated alike, in seven settings and one untuned Instacart cell, on five overlapping subsamples of one training set. Per-label class weights are a common remedy for imbalance in one-vs-rest top-$K$ rankers; the textbook inverse reads a weight as a shift of $\\ln w_j$ in each label's log-odds. [2612.20772v1#0]",
+      "answer": "A self-registered audit compared each weighted ranker, from both starts, with an unweighted twin tuned and calibrated alike, in seven settings and one untuned Instacart cell, on five overlapping subsamples of one training set. [2612.20772v1#0]",
       "cited": [
         "2612.20772v1#0"
       ],
@@ -666,7 +666,7 @@
     {
       "qid": "q60",
       "tier": "paraphrase",
-      "answer": "Preliminary results on the HotpotQA and 2WikiMultiHopQA multi-hop question answering datasets show that WPSF is significantly more effective than CPSF, yet neither differs significantly from the unfiltered baseline (SeaKR). A qualitative analysis indicates that the results depend largely on how filtering is integrated into SeaKR: the filtered text is not kept for later reasoning steps, which leads to repeated searches and early stops, and CPSF, by selecting a fixed number of sentences across all passages, can leave out the sentence needed for the answer. [2612.25581v1#1]",
+      "answer": "Preliminary results on the HotpotQA and 2WikiMultiHopQA multi-hop question answering datasets show that WPSF is significantly more effective than CPSF, yet neither differs significantly from the unfiltered baseline (SeaKR). [2612.25581v1#1]",
       "cited": [
         "2612.25581v1#1"
       ],

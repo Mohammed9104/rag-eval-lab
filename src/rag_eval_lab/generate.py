@@ -22,6 +22,7 @@ from rag_eval_lab.bm25 import STOPWORDS
 
 CITATION = re.compile(r"\[([A-Za-z0-9._#\-]+)\]")
 NOT_FOUND = "not in the corpus"
+MAX_ANSWER_WORDS = 60
 
 
 @dataclass(frozen=True)
@@ -86,11 +87,27 @@ def extractive_answer(question: str, passages: list[Passage], max_sentences: int
     question_words = _content_words(question)
     passage = passages[0]
     sentences = [sentence.strip() for sentence in re.split(r"(?<=[.!?])\s+", passage.text)]
-    scored = sorted(
-        ((len(question_words & _content_words(sentence)), index) for index, sentence in enumerate(sentences)),
-        key=lambda item: (-item[0], item[1]),
-    )
-    chosen = [sentences[index] for score, index in scored[:max_sentences] if score > 0]
+    scored = []
+    for index, sentence in enumerate(sentences):
+        words = sentence.split()
+        if not words:
+            continue
+        overlap = len(question_words & _content_words(sentence))
+        if not overlap:
+            continue
+        # Raw overlap, not density: density reads better but scored worse on
+        # answer_contains, and the eval decides, not my taste.
+        scored.append((overlap, index))
+    scored.sort(key=lambda item: (-item[0], item[1]))
+
+    chosen: list[str] = []
+    words_used = 0
+    for _, index in scored[:max_sentences]:
+        words = len(sentences[index].split())
+        if chosen and words_used + words > MAX_ANSWER_WORDS:
+            continue
+        chosen.append(sentences[index])
+        words_used += words
     if not chosen:
         return Answer(text=NOT_FOUND, cited_chunk_ids=[], provider="extractive")
     text = " ".join(chosen) + f" [{passage.chunk_id}]"

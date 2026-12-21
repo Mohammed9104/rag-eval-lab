@@ -4,7 +4,7 @@
     "generator": "extractive",
     "questions": 60,
     "citation_accuracy": 0.9166666666666666,
-    "answer_contains": 0.75,
+    "answer_contains": 0.7166666666666667,
     "not_found_rate": 0.0
   },
   "by_tier": {
@@ -14,7 +14,7 @@
     },
     "precise": {
       "citation_accuracy": 1.0,
-      "answer_contains": 0.85
+      "answer_contains": 0.8
     }
   },
   "rows": [
@@ -142,7 +142,7 @@
     {
       "qid": "q12",
       "tier": "precise",
-      "answer": "LLM assistants retrieve a few lines from a growing conversation history for each reply, but the memory a request needs is often relevant through an implication rather than through shared content, so retrievers that rank by similarity miss it. On the method side, retrievers that encode the request and each memory apart miss links that appear only when both are read together, while rerankers run a full LLM pass per memory. [2612.20088v1#0]",
+      "answer": "LLM assistants retrieve a few lines from a growing conversation history for each reply, but the memory a request needs is often relevant through an implication rather than through shared content, so retrievers that rank by similarity miss it. [2612.20088v1#0]",
       "cited": [
         "2612.20088v1#0"
       ],
@@ -153,7 +153,7 @@
     {
       "qid": "q13",
       "tier": "precise",
-      "answer": "Our earlier study, GEO at Scale (arXiv:2606.20065), measured 102,025 such answers from five AI engines and found global brands named in 73% of unbranded answers and niche brands in 11%. We tested Ranqo's own tracker on Claude in an experiment whose analysis was fixed before any answer came in: 2,016 answers to 96 buyer questions in 12 categories, each checked for its category's 30 brands (60,480 brand checks in all), under seven tracker setups over three days. [2612.20318v1#0]",
+      "answer": "Our earlier study, GEO at Scale (arXiv:2606.20065), measured 102,025 such answers from five AI engines and found global brands named in 73% of unbranded answers and niche brands in 11%. [2612.20318v1#0]",
       "cited": [
         "2612.20318v1#0"
       ],
@@ -208,7 +208,7 @@
     {
       "qid": "q18",
       "tier": "precise",
-      "answer": "Per-label class weights are a common remedy for imbalance in one-vs-rest top-$K$ rankers; the textbook inverse reads a weight as a shift of $\\ln w_j$ in each label's log-odds. A self-registered audit compared each weighted ranker, from both starts, with an unweighted twin tuned and calibrated alike, in seven settings and one untuned Instacart cell, on five overlapping subsamples of one training set. [2612.20772v1#0]",
+      "answer": "Per-label class weights are a common remedy for imbalance in one-vs-rest top-$K$ rankers; the textbook inverse reads a weight as a shift of $\\ln w_j$ in each label's log-odds. [2612.20772v1#0]",
       "cited": [
         "2612.20772v1#0"
       ],
@@ -351,12 +351,12 @@
     {
       "qid": "q31",
       "tier": "precise",
-      "answer": "Multimodal Document Understanding (MDU) requires grounding answers in documents spanning hundreds of pages with dense text and complex layouts. Current approaches, ranging from one-shot retrieval to iterative RAG, struggle to navigate this massive information space, often falling into a Paradox of Path Length: extending cross-modal reasoning chains to bridge semantic gaps leads to information dispersion and the propagation of local retrieval failures. [2612.21852v1#0]",
+      "answer": "Multimodal Document Understanding (MDU) requires grounding answers in documents spanning hundreds of pages with dense text and complex layouts. [2612.21852v1#0]",
       "cited": [
         "2612.21852v1#0"
       ],
       "citation_correct": true,
-      "answer_correct": true,
+      "answer_correct": false,
       "not_found": false
     },
     {
@@ -417,12 +417,12 @@
     {
       "qid": "q37",
       "tier": "precise",
-      "answer": "Brands are now audited by asking generative engines questions and counting which names the answers contain, but such audits lack a structure that says which questions to ask, which may be treated as the same question, and at which level of aggregation a number can be trusted. We propose the query tree for this purpose: semantic business levels at the top, data-driven facet levels below them, and groups of interchangeable phrasings at the leaves, together with its measurement theory. [2612.22548v1#0]",
+      "answer": "Brands are now audited by asking generative engines questions and counting which names the answers contain, but such audits lack a structure that says which questions to ask, which may be treated as the same question, and at which level of aggregation a number can be trusted. [2612.22548v1#0]",
       "cited": [
         "2612.22548v1#0"
       ],
       "citation_correct": true,
-      "answer_correct": true,
+      "answer_correct": false,
       "not_found": false
     },
     {
@@ -450,7 +450,7 @@
     {
       "qid": "q40",
       "tier": "precise",
-      "answer": "Ordered multimodal event retrieval asks for one video and one keyframe per event of a query, in the order in which the events are described, where each event may be characterized by visual content, on-screen text or speech. Existing temporal alignment methods score events by visual similarity only, so an event defined by a caption or a spoken phrase cannot be represented, and they align per-event candidates, so one weakly retrieved event can discard the correct video. [2612.22770v1#0]",
+      "answer": "Ordered multimodal event retrieval asks for one video and one keyframe per event of a query, in the order in which the events are described, where each event may be characterized by visual content, on-screen text or speech. [2612.22770v1#0]",
       "cited": [
         "2612.22770v1#0"
       ],
@@ -670,7 +670,7 @@
     {
       "qid": "q60",
       "tier": "paraphrase",
-      "answer": "In this work, we examine how sentence-level filtering methods applied to retrieved passages affect answer generation in uncertainty-based adaptive RAG for multi-hop question answering. We compare two filtering approaches: within-passage sentence filtering (WPSF), which filters sentences within each retrieved passage independently and passes all filtered passages to the LLM, and cross-passage sentence filtering (CPSF), which selects the most relevant sentences globally across all retrieved passages and passes a single fused passage to the LLM. [2612.25581v1#0]",
+      "answer": "In this work, we examine how sentence-level filtering methods applied to retrieved passages affect answer generation in uncertainty-based adaptive RAG for multi-hop question answering. [2612.25581v1#0]",
       "cited": [
         "2612.25581v1#0"
       ],

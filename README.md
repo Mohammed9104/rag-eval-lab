@@ -111,15 +111,15 @@ the gold document.
 
 | Run | tier | citation_accuracy | answer_contains |
 | --- | --- | --- | --- |
-| hybrid + extractive | all | 1.000 | 0.750 |
+| hybrid + extractive | all | 1.000 | 0.717 |
 | hybrid + extractive | paraphrase | 1.000 | 0.650 |
-| hybrid + extractive | precise | 1.000 | 0.800 |
-| BM25 + extractive | all | 0.917 | 0.750 |
+| hybrid + extractive | precise | 1.000 | 0.750 |
+| BM25 + extractive | all | 0.917 | 0.717 |
 | BM25 + extractive | paraphrase | 0.750 | 0.550 |
-| BM25 + extractive | precise | 1.000 | 0.850 |
-| dense + extractive | all | 0.917 | 0.667 |
+| BM25 + extractive | precise | 1.000 | 0.800 |
+| dense + extractive | all | 0.917 | 0.633 |
 | dense + extractive | paraphrase | 0.900 | 0.600 |
-| dense + extractive | precise | 0.925 | 0.700 |
+| dense + extractive | precise | 0.925 | 0.650 |
 
 The extractive generator is the floor, and it is deliberately dumb: it answers
 with the best-matching sentence of the **top-ranked** passage and cites it. It
@@ -127,9 +127,15 @@ does not re-rank the passages, so citation accuracy equals document hit@1 by
 construction: with hybrid retrieval it cites the right paper every time, and
 with dense retrieval it inherits dense's 0.917.
 
-The weaker number is answer coverage: 0.750 even with perfect citations,
+The weaker number is answer coverage: 0.717 even with perfect citations,
 because a source sentence rarely contains the exact expected answer string. That
 gap is what a model has to earn, and now there is a number to hold it to.
+
+Two things I tried and kept out, because the eval said no: ranking sentences by
+overlap density rather than raw overlap (reads better, scored worse: 0.683
+against 0.717), and letting the baseline return several sentences without a
+length cap (longer answers win on `answer_contains` by accident, which is a
+metric artefact worth knowing about rather than exploiting).
 
 Two model providers ship behind the same prompt, `gemini` and `ollama`,
 selected with `--generator`. The table above is the key-free baseline; the
@@ -147,6 +153,18 @@ pip install -e ".[dev]"
 python scripts/fetch_corpus.py          # rebuild data/corpus.jsonl (already committed)
 pytest -q
 ```
+
+## Demo
+
+```bash
+pip install -e ".[demo]"
+uvicorn app:app --reload      # http://127.0.0.1:8000
+```
+
+One page, one endpoint. The index is built at startup, so the first request
+after boot is the slow one. Every answer shows the passages it cited, with links
+to the papers, and says "not in the corpus" when the corpus does not contain the
+answer rather than guessing.
 
 ## Layout
 
@@ -200,5 +218,6 @@ machine. Swapping the corpus is a deliberate change with a new eval run.
 - [x] Eval set and BM25 baseline with numbers
 - [x] Dense retrieval and comparison
 - [x] Grounded generation with citations (extractive baseline; model runs pending a key)
-- [x] Hybrid retrieval and reranking (demo UI next)
+- [x] Hybrid retrieval and reranking
+- [x] Demo app (`uvicorn app:app`, one page, one endpoint)
 - [ ] Deployed demo and v0.1
