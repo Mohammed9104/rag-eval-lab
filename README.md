@@ -37,7 +37,14 @@ against something the corpus does not say.
 
 ## Results
 
-Measured with `python scripts/run_eval.py`, k=5, 491 chunks. Nothing estimated.
+Two levels are reported, because they answer different questions:
+
+- **document**: was the right paper in the top k? Forgiving: any passage of that
+  paper counts.
+- **passage**: was the specific passage that contains the answer in the top k?
+  This is the number that matters, because it is what gets cited.
+
+k=5, 491 chunks, 60 questions. Measured with `python scripts/run_eval.py`.
 
 | Run | tier | hit@1 | hit@5 | MRR |
 | --- | --- | --- | --- | --- |
@@ -47,20 +54,52 @@ Measured with `python scripts/run_eval.py`, k=5, 491 chunks. Nothing estimated.
 | dense (bge-small) | all | 0.917 | 1.000 | 0.956 |
 | dense (bge-small) | precise | 0.925 | 1.000 | 0.963 |
 | dense (bge-small) | paraphrase | 0.900 | 1.000 | 0.942 |
+| hybrid (RRF) | all | 1.000 | 1.000 | 1.000 |
+| hybrid (RRF) | precise | 1.000 | 1.000 | 1.000 |
+| hybrid (RRF) | paraphrase | 1.000 | 1.000 | 1.000 |
+| hybrid + rerank | all | 0.967 | 0.983 | 0.975 |
+| hybrid + rerank | precise | 1.000 | 1.000 | 1.000 |
+| hybrid + rerank | paraphrase | 0.900 | 0.950 | 0.925 |
 
-BM25 saturates the precise tier, as expected for questions that reuse the
-paper's own words. The paraphrase tier is the interesting one: 0.750 hit@1
-leaves real room, and the misses (q41, q46) are the cases where the question
-and the document share almost no vocabulary.
+Passage level:
 
-Dense retrieval flips the picture. On the paraphrase tier it lifts hit@1 from
-0.750 to 0.900 and MRR from 0.808 to 0.942, and it finds the gold passage in
-the top 5 for every question. On the precise tier it drops from 1.000 to 0.925:
-exact term matching still wins when the question quotes the paper.
+| Run | tier | hit@1 | hit@5 | MRR |
+| --- | --- | --- | --- | --- |
+| BM25 | all | 0.833 | 0.900 | 0.860 |
+| BM25 | paraphrase | 0.650 | 0.800 | 0.704 |
+| dense (bge-small) | all | 0.733 | 0.933 | 0.818 |
+| dense (bge-small) | paraphrase | 0.700 | 0.950 | 0.796 |
+| hybrid (RRF) | all | 0.850 | 0.933 | 0.886 |
+| hybrid (RRF) | paraphrase | 0.800 | 0.900 | 0.850 |
+| hybrid + rerank | all | 0.900 | 0.933 | 0.917 |
+| hybrid + rerank | paraphrase | 0.800 | 0.900 | 0.850 |
 
-Neither retriever wins both tiers, which is the case for combining them. That
-is the next stage, and it has to be judged on both tiers at once rather than on
-one average that hides the trade.
+What the numbers say, in the order they convinced me:
+
+**BM25 and dense fail in opposite places.** BM25 saturates the precise tier
+(1.000) and drops to 0.750 on paraphrase; dense does the reverse, 0.900 on
+paraphrase and 0.925 on precise. Each one wins the tier the other loses.
+
+**Fusion fixes both.** Reciprocal rank fusion of the two rankings reaches 1.000
+document hit@1 on every tier. RRF is used instead of score normalisation
+because BM25 scores and cosine similarities are on different scales and neither
+is calibrated; RRF only reads rank position, so it needs no tuning.
+
+**Document hit@1 was hiding the real difference.** At passage level, hybrid is
+0.850 against BM25's 0.833 and dense's 0.733. The document metric made dense
+look equal to BM25 when it was 10 points worse at finding the passage that
+actually holds the answer. That is why both levels are reported.
+
+**Reranking trades a document for a passage.** The cross-encoder lifts passage
+hit@1 from 0.850 to 0.900, and costs three document-level misses, dropping
+document hit@1 from 1.000 to 0.967. It reads question and passage together and
+prefers passages that read like answers, which can pull a different paper above
+the gold one. For a citation-based system that is a defensible trade, but it is
+a trade, and the default here stays hybrid without reranking until a generator
+is in place to judge the difference end to end.
+
+Reranking is also the slowest stage: the two reranked runs above take about a
+minute each on two CPU cores, against two seconds for the first-stage runs.
 
 ## Answers, not just retrieval
 
@@ -72,19 +111,25 @@ the gold document.
 
 | Run | tier | citation_accuracy | answer_contains |
 | --- | --- | --- | --- |
-| dense + extractive | all | 0.983 | 0.683 |
-| dense + extractive | paraphrase | 0.950 | 0.500 |
-| dense + extractive | precise | 1.000 | 0.775 |
-| BM25 + extractive | all | 0.883 | 0.633 |
-| BM25 + extractive | paraphrase | 0.650 | 0.300 |
-| BM25 + extractive | precise | 1.000 | 0.800 |
+| hybrid + extractive | all | 1.000 | 0.750 |
+| hybrid + extractive | paraphrase | 1.000 | 0.650 |
+| hybrid + extractive | precise | 1.000 | 0.800 |
+| BM25 + extractive | all | 0.917 | 0.750 |
+| BM25 + extractive | paraphrase | 0.750 | 0.550 |
+| BM25 + extractive | precise | 1.000 | 0.850 |
+| dense + extractive | all | 0.917 | 0.667 |
+| dense + extractive | paraphrase | 0.900 | 0.600 |
+| dense + extractive | precise | 0.925 | 0.700 |
 
 The extractive generator is the floor, and it is deliberately dumb: it answers
-with the retrieved sentence that best matches the question and cites the
-passage it came from. It cites the right paper 98.3% of the time, but it
-reproduces the expected answer string only 68.3% of the time, because it hands
-back a source sentence instead of composing an answer. That gap is exactly what
-a model has to earn, and now there is a number to hold it to.
+with the best-matching sentence of the **top-ranked** passage and cites it. It
+does not re-rank the passages, so citation accuracy equals document hit@1 by
+construction: with hybrid retrieval it cites the right paper every time, and
+with dense retrieval it inherits dense's 0.917.
+
+The weaker number is answer coverage: 0.750 even with perfect citations,
+because a source sentence rarely contains the exact expected answer string. That
+gap is what a model has to earn, and now there is a number to hold it to.
 
 Two model providers ship behind the same prompt, `gemini` and `ollama`,
 selected with `--generator`. The table above is the key-free baseline; the
@@ -155,5 +200,5 @@ machine. Swapping the corpus is a deliberate change with a new eval run.
 - [x] Eval set and BM25 baseline with numbers
 - [x] Dense retrieval and comparison
 - [x] Grounded generation with citations (extractive baseline; model runs pending a key)
-- [ ] Hybrid retrieval, reranking, demo UI
+- [x] Hybrid retrieval and reranking (demo UI next)
 - [ ] Deployed demo and v0.1

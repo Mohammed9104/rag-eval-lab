@@ -3,25 +3,25 @@
     "retriever": "dense",
     "generator": "extractive",
     "questions": 60,
-    "citation_accuracy": 0.9833333333333333,
-    "answer_contains": 0.6833333333333333,
-    "not_found_rate": 0.0
+    "citation_accuracy": 0.9166666666666666,
+    "answer_contains": 0.6666666666666666,
+    "not_found_rate": 0.03333333333333333
   },
   "by_tier": {
     "paraphrase": {
-      "citation_accuracy": 0.95,
-      "answer_contains": 0.5
+      "citation_accuracy": 0.9,
+      "answer_contains": 0.6
     },
     "precise": {
-      "citation_accuracy": 1.0,
-      "answer_contains": 0.775
+      "citation_accuracy": 0.925,
+      "answer_contains": 0.7
     }
   },
   "rows": [
     {
       "qid": "q01",
       "tier": "precise",
-      "answer": "Multimodal recommender systems enhance collaborative recommendation by exploiting visual and textual content signals, yet item modalities are frequently incomplete in real-world scenarios due to sensor failures, limited annotations and privacy constraints. [2612.19560v1#0]",
+      "answer": "Multimodal recommender systems enhance collaborative recommendation by exploiting visual and textual content signals, yet item modalities are frequently incomplete in real-world scenarios due to sensor failures, limited annotations and privacy constraints. Existing incomplete-modality methods mitigate performance degradation mainly via feature completion or invariant representation learning. [2612.19560v1#0]",
       "cited": [
         "2612.19560v1#0"
       ],
@@ -43,7 +43,7 @@
     {
       "qid": "q03",
       "tier": "precise",
-      "answer": "We introduce FacetRec, which carries complementary preference facets from historical evidence to candidate ranking. [2612.19766v1#0]",
+      "answer": "We introduce FacetRec, which carries complementary preference facets from historical evidence to candidate ranking. A single scoring vector ties every candidate to the same preference summary. [2612.19766v1#0]",
       "cited": [
         "2612.19766v1#0"
       ],
@@ -65,7 +65,7 @@
     {
       "qid": "q05",
       "tier": "precise",
-      "answer": "To address this gap, we introduce RELEVER, a benchmark formalizing RELation EVidence Retrieval at scale. [2612.19826v1#0]",
+      "answer": "To address this gap, we introduce RELEVER, a benchmark formalizing RELation EVidence Retrieval at scale. High-stakes applications demand retrieving textual evidence for specific relational facts rather than broad topical similarity. [2612.19826v1#0]",
       "cited": [
         "2612.19826v1#0"
       ],
@@ -76,7 +76,7 @@
     {
       "qid": "q06",
       "tier": "precise",
-      "answer": "During reinforcement learning (RL) alignment of end-to-end generative recommenders, however, low signal-to-noise ratios and sparse rewards limit the gains from RL. [2612.19841v1#0]",
+      "answer": "During reinforcement learning (RL) alignment of end-to-end generative recommenders, however, low signal-to-noise ratios and sparse rewards limit the gains from RL. Our main theorem shows that, for a range of RL algorithms including GRPO, supervised fine-tuning can fully reproduce their effects in no-thinking generative recommenders at substantially lower cost. [2612.19841v1#0]",
       "cited": [
         "2612.19841v1#0"
       ],
@@ -87,7 +87,7 @@
     {
       "qid": "q07",
       "tier": "precise",
-      "answer": "We propose QoSkill, a quality-of-service (QoS)-aware agent architecture that connects Skill selection and execution through updatable use bindings. [2612.19887v1#1]",
+      "answer": "We propose QoSkill, a quality-of-service (QoS)-aware agent architecture that connects Skill selection and execution through updatable use bindings. When selecting Skills, QoSkill jointly considers task requirements, usage conditions, and reading costs. [2612.19887v1#1]",
       "cited": [
         "2612.19887v1#1"
       ],
@@ -98,18 +98,18 @@
     {
       "qid": "q08",
       "tier": "precise",
-      "answer": "We introduce MIMIC-XQ, a six-route benchmark containing 7,883 questions over MIMIC-IV and MIMIC-IV-Note, with executable gold programs and verified answers. Clinical questions often require evidence from structured tables and unstructured notes, yet existing natural-language interfaces usually treat SQL generation and text retrieval as separate tasks. [2612.20006v1#0]",
+      "answer": "On 1,778 compositional questions, CHIEF reaches 0.781 accuracy, compared with 0.675 for program one-shot and 0.575 for single-query generation. [2612.20006v1#2]",
       "cited": [
-        "2612.20006v1#0"
+        "2612.20006v1#2"
       ],
       "citation_correct": true,
-      "answer_correct": true,
+      "answer_correct": false,
       "not_found": false
     },
     {
       "qid": "q09",
       "tier": "precise",
-      "answer": "We present HAB, a benchmark of 434 real-world Arduino projects with standardized intents and hardware annotations, and HAB-REF, a six-stage reference pipeline that exposes intermediate grounding decisions. [2612.20014v1#0]",
+      "answer": "We present HAB, a benchmark of 434 real-world Arduino projects with standardized intents and hardware annotations, and HAB-REF, a six-stage reference pipeline that exposes intermediate grounding decisions. Large language models can produce plausible Arduino sketches, yet deployability also requires grounding natural-language intent in exact components, libraries, APIs, board capabilities, and pin constraints. [2612.20014v1#0]",
       "cited": [
         "2612.20014v1#0"
       ],
@@ -120,18 +120,18 @@
     {
       "qid": "q10",
       "tier": "precise",
-      "answer": "Casual queries against formal documents lower nDCG@10, the quality of the top ten results, in 40 of 44 collection-model pairs, and concentrate results on a few hub documents in 36; the reverse mismatch does neither. Dense retrievers increasingly search formal text written by language models, while people search in their own casual words. [2612.20045v1#0]",
+      "answer": "Casual queries against formal documents lower nDCG@10, the quality of the top ten results, in 40 of 44 collection-model pairs, and concentrate results on a few hub documents in 36; the reverse mismatch does neither. We measure what this register mismatch does to retrieval. [2612.20045v1#0]",
       "cited": [
         "2612.20045v1#0"
       ],
       "citation_correct": true,
-      "answer_correct": false,
+      "answer_correct": true,
       "not_found": false
     },
     {
       "qid": "q11",
       "tier": "precise",
-      "answer": "We introduce HighSchoolBench, a multimodal benchmark of 9,856 authentic multiple-choice and open-ended questions from 24 Grades 9--12 assessments and competitions across 11 subjects. [2612.20086v1#0]",
+      "answer": "We introduce HighSchoolBench, a multimodal benchmark of 9,856 authentic multiple-choice and open-ended questions from 24 Grades 9--12 assessments and competitions across 11 subjects. Reasoning models lead on multiple-choice questions, but open-ended, image-based, and worked-solution tasks remain difficult, with inconsistent few-shot gains. [2612.20086v1#0]",
       "cited": [
         "2612.20086v1#0"
       ],
@@ -142,29 +142,27 @@
     {
       "qid": "q12",
       "tier": "precise",
-      "answer": "LLM assistants retrieve a few lines from a growing conversation history for each reply, but the memory a request needs is often relevant through an implication rather than through shared content, so retrievers that rank by similarity miss it. On the method side, retrievers that encode the request and each memory apart miss links that appear only when both are read together, while rerankers run a full LLM pass per memory. [2612.20088v1#0]",
-      "cited": [
-        "2612.20088v1#0"
-      ],
-      "citation_correct": true,
-      "answer_correct": true,
-      "not_found": false
+      "answer": "not in the corpus",
+      "cited": [],
+      "citation_correct": false,
+      "answer_correct": false,
+      "not_found": true
     },
     {
       "qid": "q13",
       "tier": "precise",
-      "answer": "Our earlier study, GEO at Scale (arXiv:2606.20065), measured 102,025 such answers from five AI engines and found global brands named in 73% of unbranded answers and niche brands in 11%. [2612.20318v1#0]",
+      "answer": "We collect benchmarks of questions from real user traffic in each deployment, and grade the agents' answers, fact by fact, against expert-reviewed references. [2612.21129v1#1]",
       "cited": [
-        "2612.20318v1#0"
+        "2612.21129v1#1"
       ],
-      "citation_correct": true,
-      "answer_correct": true,
+      "citation_correct": false,
+      "answer_correct": false,
       "not_found": false
     },
     {
       "qid": "q14",
       "tier": "precise",
-      "answer": "Degradis is, to our knowledge, the first OCR-calibrated benchmark for visual document retrieval, applying 12 corruption types at four severities on the same 13,551 pages: ten ViDoRe V1 subsets, two harder financial subsets (5,222 pages) and 1,600 generated look-alike pages. [2612.20428v1#0]",
+      "answer": "Degradis is, to our knowledge, the first OCR-calibrated benchmark for visual document retrieval, applying 12 corruption types at four severities on the same 13,551 pages: ten ViDoRe V1 subsets, two harder financial subsets (5,222 pages) and 1,600 generated look-alike pages. Visual document retrievers rival OCR pipelines on clean benchmarks, but real documents may arrive as noisy scans, screenshots and photos. [2612.20428v1#0]",
       "cited": [
         "2612.20428v1#0"
       ],
@@ -175,13 +173,11 @@
     {
       "qid": "q15",
       "tier": "precise",
-      "answer": "We present a GraphRAG architecture that pairs each served response with a digitally signed Verifiable Inference Receipt. [2612.20492v1#0]",
-      "cited": [
-        "2612.20492v1#0"
-      ],
-      "citation_correct": true,
-      "answer_correct": true,
-      "not_found": false
+      "answer": "not in the corpus",
+      "cited": [],
+      "citation_correct": false,
+      "answer_correct": false,
+      "not_found": true
     },
     {
       "qid": "q16",
@@ -208,7 +204,7 @@
     {
       "qid": "q18",
       "tier": "precise",
-      "answer": "Per-label class weights are a common remedy for imbalance in one-vs-rest top-$K$ rankers; the textbook inverse reads a weight as a shift of $\\ln w_j$ in each label's log-odds. [2612.20772v1#0]",
+      "answer": "Per-label class weights are a common remedy for imbalance in one-vs-rest top-$K$ rankers; the textbook inverse reads a weight as a shift of $\\ln w_j$ in each label's log-odds. A self-registered audit compared each weighted ranker, from both starts, with an unweighted twin tuned and calibrated alike, in seven settings and one untuned Instacart cell, on five overlapping subsamples of one training set. [2612.20772v1#0]",
       "cited": [
         "2612.20772v1#0"
       ],
@@ -230,7 +226,7 @@
     {
       "qid": "q20",
       "tier": "precise",
-      "answer": "This score is then used as pairwise alignment objectives, supervising SID similarities to reflect high-order graph topology. [2612.20909v2#1]",
+      "answer": "This score is then used as pairwise alignment objectives, supervising SID similarities to reflect high-order graph topology. Extensive experiments demonstrate that TopoSID generally improves recommendation quality across multiple tokenizer backbones, and an online A/B test on an advertising platform confirms significant gains in revenue (+1.77%), ROI (+2.90%), and GMV (+4.64%) with zero additional inference latency. [2612.20909v2#1]",
       "cited": [
         "2612.20909v2#1"
       ],
@@ -252,23 +248,23 @@
     {
       "qid": "q22",
       "tier": "precise",
-      "answer": "This study evaluated whether local, parameter-efficient fine-tuning improves alignment with course-defined Input, Output, Preconditions, and Postconditions and examined student perceptions of the resulting learning support. Fine-tuning was conducted on an Apple M1 Pro computer with 16 GB of unified memory, and the adapted model was deployed as a Program Specification Knowledge Base within the Canvas-integrated Ask ME assistant. [2612.20965v1#0]",
+      "answer": "For technical evaluation, the base and fine-tuned models each generated responses to the same 200 held-out tasks; expert rubric scoring distinguished semantic correctness from formal representation. The fine-tuned model achieved 83.4% of the maximum rubric score, compared with 43.8% for the base model; formal-representation scores were 84.9% and 17.3%, respectively. [2612.20965v1#1]",
       "cited": [
-        "2612.20965v1#0"
+        "2612.20965v1#1"
       ],
       "citation_correct": true,
-      "answer_correct": true,
+      "answer_correct": false,
       "not_found": false
     },
     {
       "qid": "q23",
       "tier": "precise",
-      "answer": "We introduce Retrieval Over Audio using latent Sparse Terms, a post-hoc method that extracts a shared sparse vocabulary from a frozen audio-text encoder. Text-to-audio event retrieval matches natural-language queries against audio recordings. [2612.20996v1#0]",
+      "answer": "We introduce Retrieval Over Audio using latent Sparse Terms, a post-hoc method that extracts a shared sparse vocabulary from a frozen audio-text encoder. We train a top-k sparse autoencoder (SAE) on the encoder's embeddings and read each active feature as a latent term for BM25 retrieval. [2612.20996v1#0]",
       "cited": [
         "2612.20996v1#0"
       ],
       "citation_correct": true,
-      "answer_correct": false,
+      "answer_correct": true,
       "not_found": false
     },
     {
@@ -285,7 +281,7 @@
     {
       "qid": "q25",
       "tier": "precise",
-      "answer": "We introduce an unsupervised method for mining copy-transform rules in the Voynich manuscript. [2612.21159v1#0]",
+      "answer": "We introduce an unsupervised method for mining copy-transform rules in the Voynich manuscript. Three synthetic controls yielded 95.6-99.0% frequency-weighted rule recall. [2612.21159v1#0]",
       "cited": [
         "2612.21159v1#0"
       ],
@@ -296,7 +292,7 @@
     {
       "qid": "q26",
       "tier": "precise",
-      "answer": "ReadRec appends learned readouts to the history prompt. [2612.21451v1#0]",
+      "answer": "ReadRec appends learned readouts to the history prompt. Can the title decoder form these states as it reads the interaction history? [2612.21451v1#0]",
       "cited": [
         "2612.21451v1#0"
       ],
@@ -318,7 +314,7 @@
     {
       "qid": "q28",
       "tier": "precise",
-      "answer": "Grounded in economic habit-formation theory, where past consumption accumulates into a habit stock that shapes current utility, we propose HabitSim, a habit-aware LLM user simulator. The emergence of Large Language Models (LLMs) has made user simulation a promising paradigm for evaluating recommendation strategies without costly online experiments. [2612.21573v1#0]",
+      "answer": "Grounded in economic habit-formation theory, where past consumption accumulates into a habit stock that shapes current utility, we propose HabitSim, a habit-aware LLM user simulator. Short-video recommendation is especially challenging because users watch continuous video sequences within each visit while exhibiting persistent consumption patterns across sessions. [2612.21573v1#0]",
       "cited": [
         "2612.21573v1#0"
       ],
@@ -340,9 +336,9 @@
     {
       "qid": "q30",
       "tier": "precise",
-      "answer": "To address these two limitations, we propose PerVRA, a VLM-based recommendation model consisting of a Personalized Visual Representation Learning (PVRL) module and a Personalized Multimodal Alignment (PMA) module. [2612.21787v1#2]",
+      "answer": "With the development of Vision-Language Models (VLMs) for multimodal understanding, recommender systems have increasingly leveraged them to process heterogeneous sources of user-interacted items for recommendation. By fine-tuning VLMs on user interaction data, prior works have adapted these models to capture user preferences, enabling personalized multimodal recommendation. [2612.21787v1#0]",
       "cited": [
-        "2612.21787v1#2"
+        "2612.21787v1#0"
       ],
       "citation_correct": true,
       "answer_correct": false,
@@ -362,7 +358,7 @@
     {
       "qid": "q32",
       "tier": "precise",
-      "answer": "We introduce MapSearchBench, a real-world benchmark built from anonymized user interactions collected from a large-scale commercial map application. Online map search is moving beyond keyword retrieval toward conversational and agentic interaction, where users express spatial constraints, local-service needs, and multi-step planning intents in natural language. [2612.21859v1#0]",
+      "answer": "We introduce MapSearchBench, a real-world benchmark built from anonymized user interactions collected from a large-scale commercial map application. It evaluates LLMs across staged map-search tasks, including scene routing, macro and micro intent recognition, controlled response generation, and end-to-end response quality. [2612.21859v1#0]",
       "cited": [
         "2612.21859v1#0"
       ],
@@ -373,7 +369,7 @@
     {
       "qid": "q33",
       "tier": "precise",
-      "answer": "By jointly enhancing transition pattern memorization and generalization, TMGRec outperforms 26 baselines across 4 datasets, achieving a 26.4% relative gain in N@10 over the strongest baseline. [2612.21865v1#1]",
+      "answer": "By jointly enhancing transition pattern memorization and generalization, TMGRec outperforms 26 baselines across 4 datasets, achieving a 26.4% relative gain in N@10 over the strongest baseline. Guided by this interest, the decoder models local collaborative transitions using the SIDs of recently interacted items as its conditional prefix to enhance memorization. [2612.21865v1#1]",
       "cited": [
         "2612.21865v1#1"
       ],
@@ -384,7 +380,7 @@
     {
       "qid": "q34",
       "tier": "precise",
-      "answer": "On three held-out fictional worlds of 1,000 passages each, reserving the best path in a graph extracted from text raises complete multi-hop evidence recovery from 14.6% to 88.5%. [2612.21944v1#0]",
+      "answer": "On three held-out fictional worlds of 1,000 passages each, reserving the best path in a graph extracted from text raises complete multi-hop evidence recovery from 14.6% to 88.5%. On 400 HoVer claims requiring three or four Wikipedia pages, a name graph without alias resolution and model-guided flat search nominate complete evidence for 84.0% and 83.5% of claims respectively. [2612.21944v1#0]",
       "cited": [
         "2612.21944v1#0"
       ],
@@ -395,7 +391,7 @@
     {
       "qid": "q35",
       "tier": "precise",
-      "answer": "Floor plan similarity supports an important architectural task: finding relevant precedents that can inform emerging, AI-assisted workflows for design, comparison, and adaptation. Yet architectural similarity is difficult to define computationally, because plans may resemble one another in shape, spatial organization, function, or other design qualities. [2612.22387v1#0]",
+      "answer": "Floor plan similarity supports an important architectural task: finding relevant precedents that can inform emerging, AI-assisted workflows for design, comparison, and adaptation. This paper reviews recent approaches to floor plan retrieval and examines how these different notions of similarity are represented, learned, and evaluated. [2612.22387v1#0]",
       "cited": [
         "2612.22387v1#0"
       ],
@@ -406,23 +402,23 @@
     {
       "qid": "q36",
       "tier": "precise",
-      "answer": "We present an end-to-end, production-deployed system for improving search relevance in Etsy's two-sided marketplace using human-aligned multimodal large language models (LLMs). [2612.22527v1#0]",
+      "answer": "These results demonstrate a practical, end-to-end path for integrating aligned multimodal LLMs into industrial search systems under strict real-time serving constraints. We then train a multimodal offline teacher on LLM-annotated data and distill its semantic knowledge into a low-latency three-tower student model for online retrieval-stage filtering. [2612.22527v1#1]",
       "cited": [
-        "2612.22527v1#0"
+        "2612.22527v1#1"
       ],
       "citation_correct": true,
-      "answer_correct": true,
+      "answer_correct": false,
       "not_found": false
     },
     {
       "qid": "q37",
       "tier": "precise",
-      "answer": "Brands are now audited by asking generative engines questions and counting which names the answers contain, but such audits lack a structure that says which questions to ask, which may be treated as the same question, and at which level of aggregation a number can be trusted. [2612.22548v1#0]",
+      "answer": "Brands are now audited by asking generative engines questions and counting which names the answers contain, but such audits lack a structure that says which questions to ask, which may be treated as the same question, and at which level of aggregation a number can be trusted. We propose the query tree for this purpose: semantic business levels at the top, data-driven facet levels below them, and groups of interchangeable phrasings at the leaves, together with its measurement theory. [2612.22548v1#0]",
       "cited": [
         "2612.22548v1#0"
       ],
       "citation_correct": true,
-      "answer_correct": false,
+      "answer_correct": true,
       "not_found": false
     },
     {
@@ -472,23 +468,23 @@
     {
       "qid": "q42",
       "tier": "paraphrase",
-      "answer": "Short-video search pre-ranking must score thousands of candidate videos per query under strict latency constraints. [2612.22932v1#0]",
+      "answer": "Offline evaluation on TKIS, QA, and TRAKE queries from the Ho Chi Minh City AI Challenge 2026 shows task-dependent effectiveness--latency trade-offs: CPU Lite achieves synthetic KIS MRR of 0.334 versus 0.328 for GPU, while reranking improves audited KIS and TRAKE at increased latency. [2612.22728v1#1]",
       "cited": [
-        "2612.22932v1#0"
+        "2612.22728v1#1"
       ],
-      "citation_correct": true,
+      "citation_correct": false,
       "answer_correct": false,
       "not_found": false
     },
     {
       "qid": "q43",
       "tier": "paraphrase",
-      "answer": "The manual analysis of pen flourishing in medieval manuscripts is a time-intensive task that becomes increasingly difficult to sustain as digitization efforts expand the volume of accessible historical material. [2612.23094v1#0]",
+      "answer": "The manual analysis of pen flourishing in medieval manuscripts is a time-intensive task that becomes increasingly difficult to sustain as digitization efforts expand the volume of accessible historical material. We present FlourishFinder, a web application that supports domain experts in similarity-based retrieval of pen flourish motifs through metric learning and human-in-the-loop feedback. [2612.23094v1#0]",
       "cited": [
         "2612.23094v1#0"
       ],
       "citation_correct": true,
-      "answer_correct": false,
+      "answer_correct": true,
       "not_found": false
     },
     {
@@ -516,12 +512,12 @@
     {
       "qid": "q46",
       "tier": "paraphrase",
-      "answer": "A self-registered audit compared each weighted ranker, from both starts, with an unweighted twin tuned and calibrated alike, in seven settings and one untuned Instacart cell, on five overlapping subsamples of one training set. [2612.20772v1#0]",
+      "answer": "On FinAgentBench, where the search is confined to a single filing and experts label every passage, our three-model MiniLM pipeline placed second among 50 teams (0.723 nDCG@5), above PRISM (0.712), with deterministic rankings and without its $0.146 per-query API cost. [2612.23681v1#1]",
       "cited": [
-        "2612.20772v1#0"
+        "2612.23681v1#1"
       ],
-      "citation_correct": false,
-      "answer_correct": false,
+      "citation_correct": true,
+      "answer_correct": true,
       "not_found": false
     },
     {
@@ -560,12 +556,12 @@
     {
       "qid": "q50",
       "tier": "paraphrase",
-      "answer": "Each training record reveals $R\\ge2$ of its $p$ positives uniformly at random, with $R$ drawn independently. We learn one ranking of $n$ items from $m$ independent records and evaluate average precision (AP) on a new record. [2612.24073v2#0]",
+      "answer": "A self-registered audit compared each weighted ranker, from both starts, with an unweighted twin tuned and calibrated alike, in seven settings and one untuned Instacart cell, on five overlapping subsamples of one training set. Per-label class weights are a common remedy for imbalance in one-vs-rest top-$K$ rankers; the textbook inverse reads a weight as a shift of $\\ln w_j$ in each label's log-odds. [2612.20772v1#0]",
       "cited": [
-        "2612.24073v2#0"
+        "2612.20772v1#0"
       ],
-      "citation_correct": true,
-      "answer_correct": true,
+      "citation_correct": false,
+      "answer_correct": false,
       "not_found": false
     },
     {
@@ -582,23 +578,23 @@
     {
       "qid": "q52",
       "tier": "paraphrase",
-      "answer": "Scientific agents may retrieve the right formula yet overlook a tool that supplies a missing input, especially when the tool comes from another field and uses different terminology. [2612.24405v1#0]",
+      "answer": "Scientific agents may retrieve the right formula yet overlook a tool that supplies a missing input, especially when the tool comes from another field and uses different terminology. We introduce SciHelix, a role-aware routing plug-in that searches across sources, domains, and knowledge types for resources whose outputs can supply inputs missing from an existing selector's plan. [2612.24405v1#0]",
       "cited": [
         "2612.24405v1#0"
       ],
       "citation_correct": true,
-      "answer_correct": false,
+      "answer_correct": true,
       "not_found": false
     },
     {
       "qid": "q53",
       "tier": "paraphrase",
-      "answer": "The generated descriptions are subsequently encoded by state-of-the-art retrieval models, such as OpenCLIP, to perform image retrieval against images in the collection. [2612.24609v1#0]",
+      "answer": "The generated descriptions are subsequently encoded by state-of-the-art retrieval models, such as OpenCLIP, to perform image retrieval against images in the collection. Composed Image Retrieval (CIR) aims to retrieve target images from an image gallery by combining a reference image with a textual modifier describing desired semantic changes. [2612.24609v1#0]",
       "cited": [
         "2612.24609v1#0"
       ],
       "citation_correct": true,
-      "answer_correct": false,
+      "answer_correct": true,
       "not_found": false
     },
     {
@@ -615,7 +611,7 @@
     {
       "qid": "q55",
       "tier": "paraphrase",
-      "answer": "SSD-based graph search uses compact in-memory codes to select vector records for retrieval, but longer codes improve routing at the cost of collection-wide memory. [2612.24657v1#0]",
+      "answer": "SSD-based graph search uses compact in-memory codes to select vector records for retrieval, but longer codes improve routing at the cost of collection-wide memory. We present CoSearch, which combines estimates from point codes in memory and edge codes stored with parent SSD records. [2612.24657v1#0]",
       "cited": [
         "2612.24657v1#0"
       ],
@@ -637,7 +633,7 @@
     {
       "qid": "q57",
       "tier": "paraphrase",
-      "answer": "A memory plugin inside another agent's harness does not own the transcript: the host replays, retries, merges and restarts it. [2612.25039v1#0]",
+      "answer": "A memory plugin inside another agent's harness does not own the transcript: the host replays, retries, merges and restarts it. How can such a plugin show that it loses no message and stores no silent copy? [2612.25039v1#0]",
       "cited": [
         "2612.25039v1#0"
       ],
@@ -670,12 +666,12 @@
     {
       "qid": "q60",
       "tier": "paraphrase",
-      "answer": "In this work, we examine how sentence-level filtering methods applied to retrieved passages affect answer generation in uncertainty-based adaptive RAG for multi-hop question answering. We compare two filtering approaches: within-passage sentence filtering (WPSF), which filters sentences within each retrieved passage independently and passes all filtered passages to the LLM, and cross-passage sentence filtering (CPSF), which selects the most relevant sentences globally across all retrieved passages and passes a single fused passage to the LLM. [2612.25581v1#0]",
+      "answer": "Preliminary results on the HotpotQA and 2WikiMultiHopQA multi-hop question answering datasets show that WPSF is significantly more effective than CPSF, yet neither differs significantly from the unfiltered baseline (SeaKR). A qualitative analysis indicates that the results depend largely on how filtering is integrated into SeaKR: the filtered text is not kept for later reasoning steps, which leads to repeated searches and early stops, and CPSF, by selecting a fixed number of sentences across all passages, can leave out the sentence needed for the answer. [2612.25581v1#1]",
       "cited": [
-        "2612.25581v1#0"
+        "2612.25581v1#1"
       ],
       "citation_correct": true,
-      "answer_correct": true,
+      "answer_correct": false,
       "not_found": false
     }
   ]

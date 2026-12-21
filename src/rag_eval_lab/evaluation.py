@@ -82,3 +82,41 @@ def answer_contains(answer: str, expected: str) -> bool:
 
 def citation_accuracy(cited_chunk_ids: list[str], gold_doc_id: str) -> bool:
     return any(doc_id_of(chunk) == gold_doc_id for chunk in cited_chunk_ids)
+
+
+def gold_chunks(question: Question, chunks: list) -> set[str]:
+    """The chunk ids whose text actually contains the expected answer.
+
+    Document-level scoring flatters a retriever: any chunk of the right paper
+    counts. Chunk-level scoring asks the harder question, whether the passage
+    with the answer was found.
+    """
+    target = normalize(question.expected_answer)
+    return {
+        chunk.chunk_id
+        for chunk in chunks
+        if chunk.doc_id == question.gold_doc_id and target in normalize(chunk.text)
+    }
+
+
+def chunk_level_scores(
+    ranked_chunk_ids: list[list[str]], gold_sets: list[set[str]], k: int = 5
+) -> dict[str, float]:
+    """hit@1, hit@k and MRR against the specific chunks that hold the answer."""
+    hits_at_1 = 0
+    hits_at_k = 0
+    reciprocal_ranks: list[float] = []
+    for ranked, gold in zip(ranked_chunk_ids, gold_sets):
+        ranks = [position + 1 for position, chunk in enumerate(ranked) if chunk in gold]
+        if ranks:
+            hits_at_k += 1
+            hits_at_1 += int(ranks[0] == 1)
+            reciprocal_ranks.append(1.0 / ranks[0])
+        else:
+            reciprocal_ranks.append(0.0)
+    total = len(gold_sets)
+    return {
+        "hit@1": hits_at_1 / total,
+        f"hit@{k}": hits_at_k / total,
+        "mrr": mean(reciprocal_ranks),
+    }

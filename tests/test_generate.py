@@ -35,11 +35,17 @@ def test_parse_citations_deduplicates():
     assert parse_citations("[d1#0] again [d1#0]", PASSAGES) == ["d1#0"]
 
 
-def test_extractive_answer_picks_the_matching_passage():
+def test_extractive_answer_uses_the_top_ranked_passage():
     answer = extractive_answer("what does a reranker do to the top results?", PASSAGES)
     assert answer.cited_chunk_ids == ["d1#0"]
     assert "[d1#0]" in answer.text
     assert "reranker" in answer.text.lower()
+
+
+def test_extractive_answer_defers_to_retriever_order():
+    """A first passage that matches the question is cited, even if a later one matches better."""
+    answer = extractive_answer("what do contact maps predict?", list(reversed(PASSAGES)))
+    assert answer.cited_chunk_ids == ["d2#0"]
 
 
 def test_extractive_answer_says_not_found_when_nothing_matches():

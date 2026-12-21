@@ -1,0 +1,449 @@
+{
+  "retriever": "hybrid",
+  "k": 5,
+  "chunks": 491,
+  "scores": {
+    "hit@1": 1.0,
+    "hit@5": 1.0,
+    "mrr": 1.0,
+    "by_tier": {
+      "paraphrase": {
+        "hit@1": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0
+      },
+      "precise": {
+        "hit@1": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0
+      }
+    }
+  },
+  "passage_scores": {
+    "hit@1": 0.85,
+    "hit@5": 0.9333333333333333,
+    "mrr": 0.8861111111111111
+  },
+  "detail": [
+    {
+      "qid": "q01",
+      "question": "What causes item modalities to be incomplete in real-world multimodal recommender systems?",
+      "gold_doc_id": "2612.19560v1",
+      "rank": 1,
+      "top_chunk": "2612.19560v1#0"
+    },
+    {
+      "qid": "q02",
+      "question": "Why is Indonesian a good test case for whether off-the-shelf multilingual retrievers struggle with morphology?",
+      "gold_doc_id": "2612.19664v1",
+      "rank": 1,
+      "top_chunk": "2612.19664v1#0"
+    },
+    {
+      "qid": "q03",
+      "question": "What does FacetRec carry from historical evidence to candidate ranking?",
+      "gold_doc_id": "2612.19766v1",
+      "rank": 1,
+      "top_chunk": "2612.19766v1#0"
+    },
+    {
+      "qid": "q04",
+      "question": "What kind of failures do the authors test when context is semantically related but not evidential?",
+      "gold_doc_id": "2612.19806v1",
+      "rank": 1,
+      "top_chunk": "2612.19806v1#0"
+    },
+    {
+      "qid": "q05",
+      "question": "What is the name of the benchmark formalizing relation evidence retrieval?",
+      "gold_doc_id": "2612.19826v1",
+      "rank": 1,
+      "top_chunk": "2612.19826v1#0"
+    },
+    {
+      "qid": "q06",
+      "question": "What limits the gains from reinforcement learning alignment of end-to-end generative recommenders?",
+      "gold_doc_id": "2612.19841v1",
+      "rank": 1,
+      "top_chunk": "2612.19841v1#0"
+    },
+    {
+      "qid": "q07",
+      "question": "What does QoSkill unify for QoS-aware LLM agents?",
+      "gold_doc_id": "2612.19887v1",
+      "rank": 1,
+      "top_chunk": "2612.19887v1#0"
+    },
+    {
+      "qid": "q08",
+      "question": "Which six-route benchmark does CHIEF introduce over EHR tables and clinical notes?",
+      "gold_doc_id": "2612.20006v1",
+      "rank": 1,
+      "top_chunk": "2612.20006v1#2"
+    },
+    {
+      "qid": "q09",
+      "question": "How many real-world Arduino projects does the HAB benchmark contain?",
+      "gold_doc_id": "2612.20014v1",
+      "rank": 1,
+      "top_chunk": "2612.20014v1#0"
+    },
+    {
+      "qid": "q10",
+      "question": "What mismatch does the study measure between casual queries and formal documents in dense retrieval?",
+      "gold_doc_id": "2612.20045v1",
+      "rank": 1,
+      "top_chunk": "2612.20045v1#0"
+    },
+    {
+      "qid": "q11",
+      "question": "How many questions does HighSchoolBench contain?",
+      "gold_doc_id": "2612.20086v1",
+      "rank": 1,
+      "top_chunk": "2612.20086v1#0"
+    },
+    {
+      "qid": "q12",
+      "question": "Why do retrievers that rank by similarity miss the memory a request needs?",
+      "gold_doc_id": "2612.20088v1",
+      "rank": 1,
+      "top_chunk": "2612.20088v1#0"
+    },
+    {
+      "qid": "q13",
+      "question": "How many AI engine answers did the earlier GEO at Scale study measure?",
+      "gold_doc_id": "2612.20318v1",
+      "rank": 1,
+      "top_chunk": "2612.20318v1#0"
+    },
+    {
+      "qid": "q14",
+      "question": "How many corruption types does Degradis apply to visual document retrieval?",
+      "gold_doc_id": "2612.20428v1",
+      "rank": 1,
+      "top_chunk": "2612.20428v1#0"
+    },
+    {
+      "qid": "q15",
+      "question": "What does the GraphRAG architecture pair each served response with?",
+      "gold_doc_id": "2612.20492v1",
+      "rank": 1,
+      "top_chunk": "2612.20492v1#0"
+    },
+    {
+      "qid": "q16",
+      "question": "How many product reviews does AspectRank collect?",
+      "gold_doc_id": "2612.20691v1",
+      "rank": 1,
+      "top_chunk": "2612.20691v1#0"
+    },
+    {
+      "qid": "q17",
+      "question": "What experimental design flaw did the 2019 reproducibility study find hampered progress in recommender systems?",
+      "gold_doc_id": "2612.20728v1",
+      "rank": 1,
+      "top_chunk": "2612.20728v1#0"
+    },
+    {
+      "qid": "q18",
+      "question": "What is a common remedy for imbalance in one-vs-rest top-K rankers?",
+      "gold_doc_id": "2612.20772v1",
+      "rank": 1,
+      "top_chunk": "2612.20772v1#0"
+    },
+    {
+      "qid": "q19",
+      "question": "What must agentic retrieval-augmented generation search agents learn to operate with?",
+      "gold_doc_id": "2612.20834v1",
+      "rank": 1,
+      "top_chunk": "2612.20834v1#0"
+    },
+    {
+      "qid": "q20",
+      "question": "What does TopoSID use instead of purely pointwise reconstruction objectives?",
+      "gold_doc_id": "2612.20909v2",
+      "rank": 1,
+      "top_chunk": "2612.20909v2#1"
+    },
+    {
+      "qid": "q21",
+      "question": "What phenomenon entrenches features favoured during early optimization in recommender feature selection?",
+      "gold_doc_id": "2612.20940v1",
+      "rank": 1,
+      "top_chunk": "2612.20940v1#0"
+    },
+    {
+      "qid": "q22",
+      "question": "What kind of fine-tuning does the study evaluate for aligning formal program specifications with course definitions?",
+      "gold_doc_id": "2612.20965v1",
+      "rank": 1,
+      "top_chunk": "2612.20965v1#2"
+    },
+    {
+      "qid": "q23",
+      "question": "What model does the audio event retrieval method train on the encoder embeddings to get sparse terms?",
+      "gold_doc_id": "2612.20996v1",
+      "rank": 1,
+      "top_chunk": "2612.20996v1#0"
+    },
+    {
+      "qid": "q24",
+      "question": "What is the open-source framework for operational AI agents in scientific computing called?",
+      "gold_doc_id": "2612.21129v1",
+      "rank": 1,
+      "top_chunk": "2612.21129v1#0"
+    },
+    {
+      "qid": "q25",
+      "question": "Which manuscript does the unsupervised copy-transform rule mining study analyse?",
+      "gold_doc_id": "2612.21159v1",
+      "rank": 1,
+      "top_chunk": "2612.21159v1#0"
+    },
+    {
+      "qid": "q26",
+      "question": "What does ReadRec append to the history prompt for LLM-based recommendation?",
+      "gold_doc_id": "2612.21451v1",
+      "rank": 1,
+      "top_chunk": "2612.21451v1#0"
+    },
+    {
+      "qid": "q27",
+      "question": "What does the correct legal source supply that makes legal retrieval a problem of relevance?",
+      "gold_doc_id": "2612.21490v1",
+      "rank": 1,
+      "top_chunk": "2612.21490v1#0"
+    },
+    {
+      "qid": "q28",
+      "question": "What is the habit-aware LLM user simulator for short-video recommendation called?",
+      "gold_doc_id": "2612.21573v1",
+      "rank": 1,
+      "top_chunk": "2612.21573v1#0"
+    },
+    {
+      "qid": "q29",
+      "question": "Where does RevANN keep full-precision vectors to avoid fetching them from disk?",
+      "gold_doc_id": "2612.21696v1",
+      "rank": 1,
+      "top_chunk": "2612.21696v1#0"
+    },
+    {
+      "qid": "q30",
+      "question": "What alignment does the paper propose for generative multimodal recommendation?",
+      "gold_doc_id": "2612.21787v1",
+      "rank": 1,
+      "top_chunk": "2612.21787v1#0"
+    },
+    {
+      "qid": "q31",
+      "question": "What paradox do multimodal document understanding systems face when reasoning chains are extended?",
+      "gold_doc_id": "2612.21852v1",
+      "rank": 1,
+      "top_chunk": "2612.21852v1#0"
+    },
+    {
+      "qid": "q32",
+      "question": "What is the benchmark for evaluating LLMs on intelligent map search with real user interactions called?",
+      "gold_doc_id": "2612.21859v1",
+      "rank": 1,
+      "top_chunk": "2612.21859v1#0"
+    },
+    {
+      "qid": "q33",
+      "question": "What does TMGRec improve alongside transition pattern memorization?",
+      "gold_doc_id": "2612.21865v1",
+      "rank": 1,
+      "top_chunk": "2612.21865v1#0"
+    },
+    {
+      "qid": "q34",
+      "question": "To what level does reserving the best graph path raise complete multi-hop evidence recovery?",
+      "gold_doc_id": "2612.21944v1",
+      "rank": 1,
+      "top_chunk": "2612.21944v1#0"
+    },
+    {
+      "qid": "q35",
+      "question": "What architectural task does floor plan similarity support?",
+      "gold_doc_id": "2612.22387v1",
+      "rank": 1,
+      "top_chunk": "2612.22387v1#0"
+    },
+    {
+      "qid": "q36",
+      "question": "Which marketplace deployed the human-aligned multimodal LLM search relevance system?",
+      "gold_doc_id": "2612.22527v1",
+      "rank": 1,
+      "top_chunk": "2612.22527v1#0"
+    },
+    {
+      "qid": "q37",
+      "question": "What structure does the paper propose for auditing brands in generative answers?",
+      "gold_doc_id": "2612.22548v1",
+      "rank": 1,
+      "top_chunk": "2612.22548v1#0"
+    },
+    {
+      "qid": "q38",
+      "question": "How is personalization achieved in the collaborative filtering bandit algorithm?",
+      "gold_doc_id": "2612.22584v1",
+      "rank": 1,
+      "top_chunk": "2612.22584v1#0"
+    },
+    {
+      "qid": "q39",
+      "question": "Which indexes do the adaptive multimodal video retrieval strategies share?",
+      "gold_doc_id": "2612.22728v1",
+      "rank": 1,
+      "top_chunk": "2612.22728v1#0"
+    },
+    {
+      "qid": "q40",
+      "question": "What does TEMPO-P optimize for ordered multimodal event retrieval in video?",
+      "gold_doc_id": "2612.22770v1",
+      "rank": 1,
+      "top_chunk": "2612.22770v1#0"
+    },
+    {
+      "qid": "q41",
+      "question": "Can a model built to score multiple-choice answers also sort search results without any task-specific training?",
+      "gold_doc_id": "2612.22833v1",
+      "rank": 1,
+      "top_chunk": "2612.22833v1#1"
+    },
+    {
+      "qid": "q42",
+      "question": "How do you score thousands of candidate videos per search query fast enough to meet latency limits?",
+      "gold_doc_id": "2612.22932v1",
+      "rank": 1,
+      "top_chunk": "2612.22932v1#0"
+    },
+    {
+      "qid": "q43",
+      "question": "A tool that helps art historians find similar decorative pen strokes in old manuscripts",
+      "gold_doc_id": "2612.23094v1",
+      "rank": 1,
+      "top_chunk": "2612.23094v1#0"
+    },
+    {
+      "qid": "q44",
+      "question": "With storage fixed, is it better to keep many compressed vectors or a few full-size ones?",
+      "gold_doc_id": "2612.23342v1",
+      "rank": 1,
+      "top_chunk": "2612.23342v1#0"
+    },
+    {
+      "qid": "q45",
+      "question": "How do you tell whether a support bot found the right help page and actually covered the steps in the answer?",
+      "gold_doc_id": "2612.23599v1",
+      "rank": 1,
+      "top_chunk": "2612.23599v1#0"
+    },
+    {
+      "qid": "q46",
+      "question": "Is paying a large model to rank results worth it next to a small tuned one?",
+      "gold_doc_id": "2612.23681v1",
+      "rank": 1,
+      "top_chunk": "2612.23681v1#0"
+    },
+    {
+      "qid": "q47",
+      "question": "Does the length of embedding vectors alone change which model looks best on a benchmark?",
+      "gold_doc_id": "2612.23818v2",
+      "rank": 1,
+      "top_chunk": "2612.23818v2#0"
+    },
+    {
+      "qid": "q48",
+      "question": "Finding other old photographs of the same building taken from different viewpoints",
+      "gold_doc_id": "2612.23898v2",
+      "rank": 1,
+      "top_chunk": "2612.23898v2#0"
+    },
+    {
+      "qid": "q49",
+      "question": "Making game ads personal without inventing gameplay that does not exist",
+      "gold_doc_id": "2612.23903v1",
+      "rank": 1,
+      "top_chunk": "2612.23903v1#0"
+    },
+    {
+      "qid": "q50",
+      "question": "How much does revealing more positives in each training record help when learning a ranking?",
+      "gold_doc_id": "2612.24073v2",
+      "rank": 1,
+      "top_chunk": "2612.24073v2#0"
+    },
+    {
+      "qid": "q51",
+      "question": "A shared vocabulary for airport ground operations so partners know when a step can begin",
+      "gold_doc_id": "2612.24231v1",
+      "rank": 1,
+      "top_chunk": "2612.24231v1#0"
+    },
+    {
+      "qid": "q52",
+      "question": "A helper that finds the tool supplying a missing input when a research agent gets stuck",
+      "gold_doc_id": "2612.24405v1",
+      "rank": 1,
+      "top_chunk": "2612.24405v1#0"
+    },
+    {
+      "qid": "q53",
+      "question": "Searching a museum image collection with an example picture plus a written description of the change you want",
+      "gold_doc_id": "2612.24609v1",
+      "rank": 1,
+      "top_chunk": "2612.24609v1#1"
+    },
+    {
+      "qid": "q54",
+      "question": "Working out which skills a job advert wants that a CV lacks, then choosing a course to close the gap",
+      "gold_doc_id": "2612.24647v1",
+      "rank": 1,
+      "top_chunk": "2612.24647v1#0"
+    },
+    {
+      "qid": "q55",
+      "question": "Splitting a vector index between memory and flash storage to keep search cheap",
+      "gold_doc_id": "2612.24657v1",
+      "rank": 1,
+      "top_chunk": "2612.24657v1#0"
+    },
+    {
+      "qid": "q56",
+      "question": "Do search systems prefer documents because of how they are written rather than what they say?",
+      "gold_doc_id": "2612.24877v1",
+      "rank": 1,
+      "top_chunk": "2612.24877v1#0"
+    },
+    {
+      "qid": "q57",
+      "question": "Proving that a memory add-on for an agent never silently drops a message",
+      "gold_doc_id": "2612.25039v1",
+      "rank": 1,
+      "top_chunk": "2612.25039v1#0"
+    },
+    {
+      "qid": "q58",
+      "question": "Revisiting the old idea that relevance is how likely a document is to produce the query",
+      "gold_doc_id": "2612.25077v1",
+      "rank": 1,
+      "top_chunk": "2612.25077v1#0"
+    },
+    {
+      "qid": "q59",
+      "question": "Reusing safety rules from one engineering domain in another by analogy",
+      "gold_doc_id": "2612.25564v1",
+      "rank": 1,
+      "top_chunk": "2612.25564v1#1"
+    },
+    {
+      "qid": "q60",
+      "question": "Cutting retrieved text down to the useful sentences before answering a multi-step question",
+      "gold_doc_id": "2612.25581v1",
+      "rank": 1,
+      "top_chunk": "2612.25581v1#0"
+    }
+  ]
+}

@@ -73,36 +73,28 @@ def _content_words(text: str) -> set[str]:
 
 
 def extractive_answer(question: str, passages: list[Passage], max_sentences: int = 2) -> Answer:
-    """Pick the sentences that best match the question and cite their passage."""
+    """Answer with the best sentence of the top-ranked passage, and cite it.
+
+    The baseline deliberately defers to the retriever: it does not re-rank the
+    passages, so retrieval quality propagates straight into citation accuracy.
+    A generator that quietly re-ordered passages would make a weak retriever
+    look fine here, which is the opposite of what this baseline is for.
+    """
     if not passages:
         return Answer(text=NOT_FOUND, cited_chunk_ids=[], provider="extractive")
 
     question_words = _content_words(question)
-    best: tuple[int, int, str, str] | None = None  # (score, rank, sentence, chunk_id)
-    for rank, passage in enumerate(passages):
-        sentences = re.split(r"(?<=[.!?])\s+", passage.text)
-        for sentence in sentences:
-            overlap = len(question_words & _content_words(sentence))
-            if overlap and (best is None or (overlap, -rank) > (best[0], -best[1])):
-                best = (overlap, rank, sentence.strip(), passage.chunk_id)
-
-    if best is None:
+    passage = passages[0]
+    sentences = [sentence.strip() for sentence in re.split(r"(?<=[.!?])\s+", passage.text)]
+    scored = sorted(
+        ((len(question_words & _content_words(sentence)), index) for index, sentence in enumerate(sentences)),
+        key=lambda item: (-item[0], item[1]),
+    )
+    chosen = [sentences[index] for score, index in scored[:max_sentences] if score > 0]
+    if not chosen:
         return Answer(text=NOT_FOUND, cited_chunk_ids=[], provider="extractive")
-
-    score, rank, sentence, chunk_id = best
-    passage = passages[rank]
-    answer_sentences = [sentence]
-    if max_sentences > 1:
-        for candidate in re.split(r"(?<=[.!?])\s+", passage.text):
-            candidate = candidate.strip()
-            if candidate == sentence or not candidate:
-                continue
-            if len(question_words & _content_words(candidate)) >= max(2, score // 2):
-                answer_sentences.append(candidate)
-            if len(answer_sentences) >= max_sentences:
-                break
-    text = " ".join(answer_sentences) + f" [{chunk_id}]"
-    return Answer(text=text, cited_chunk_ids=[chunk_id], provider="extractive")
+    text = " ".join(chosen) + f" [{passage.chunk_id}]"
+    return Answer(text=text, cited_chunk_ids=[passage.chunk_id], provider="extractive")
 
 
 def _post_json(url: str, payload: dict, headers: dict | None = None) -> dict:

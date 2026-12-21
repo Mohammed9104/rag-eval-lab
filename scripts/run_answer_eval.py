@@ -17,6 +17,7 @@ from rag_eval_lab.corpus import build_chunks, load_corpus
 from rag_eval_lab.dense import DenseIndex
 from rag_eval_lab.evaluation import answer_contains, citation_accuracy, load_questions
 from rag_eval_lab.generate import Passage, get_generator
+from rag_eval_lab.hybrid import reciprocal_rank_fusion
 
 CORPUS = Path("data/corpus.jsonl")
 QUESTIONS = Path("data/eval/questions.jsonl")
@@ -24,7 +25,7 @@ QUESTIONS = Path("data/eval/questions.jsonl")
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--retriever", default="dense", choices=["bm25", "dense"])
+    parser.add_argument("--retriever", default="dense", choices=["bm25", "dense", "hybrid"])
     parser.add_argument("--generator", default="extractive", choices=["extractive", "gemini", "ollama"])
     parser.add_argument("--k", type=int, default=5)
     parser.add_argument("--limit", type=int, default=0, help="only the first N questions")
@@ -42,6 +43,20 @@ def main() -> int:
         for chunk in chunks:
             index.add(chunk.chunk_id, f"{chunk.title}. {chunk.text}")
         search = lambda query: [cid for cid, _ in index.search(query, k=args.k)]
+    elif args.retriever == "hybrid":
+        lexical = BM25Index()
+        for chunk in chunks:
+            lexical.add(chunk.chunk_id, f"{chunk.title}. {chunk.text}")
+        dense = DenseIndex()
+        dense.build(
+            [chunk.chunk_id for chunk in chunks],
+            [f"{chunk.title}. {chunk.text}" for chunk in chunks],
+        )
+
+        def search(query: str) -> list[str]:
+            first = [cid for cid, _ in lexical.search(query, k=max(args.k * 4, 20))]
+            second = [cid for cid, _ in dense.search(query, k=max(args.k * 4, 20))]
+            return reciprocal_rank_fusion([first, second], limit=args.k)
     else:
         dense = DenseIndex()
         dense.build(
