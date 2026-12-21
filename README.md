@@ -166,6 +166,22 @@ after boot is the slow one. Every answer shows the passages it cited, with links
 to the papers, and says "not in the corpus" when the corpus does not contain the
 answer rather than guessing.
 
+## Deploy
+
+The repo ships a `Dockerfile` and a root `render.yaml`, so the demo is one
+click on Render's free plan:
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Mohammed9104/rag-eval-lab)
+
+That opens Render with this repo selected: sign in with GitHub, review the one
+service, click Deploy Blueprint. Nothing to configure. The embedding cache is
+built during the image build rather than at boot, so a cold start does not pay
+for it. The free instance sleeps when idle, so the first request after a quiet
+spell takes a few seconds.
+
+It is not deployed yet: every free host wants an account, and this one is mine
+to hand over, not to create.
+
 ## Layout
 
 ```
@@ -211,6 +227,22 @@ The corpus is committed so the eval is reproducible and cheap: no network at
 test time, no moving target, and the same questions score the same way on any
 machine. Swapping the corpus is a deliberate change with a new eval run.
 
+## What I would do next
+
+- **A model generator run with numbers.** The Gemini and Ollama providers are
+  written and share the extractive path's prompt; what is missing is a key and
+  therefore a row in the answers table. Until then the table measures a
+  baseline, and says so.
+- **Faithfulness with a judge.** Citation accuracy says the cited paper is the
+  right one. It does not say the answer is supported by the passage it cites.
+  That needs a judge model and a prompt worth trusting, which is a small project
+  of its own.
+- **A harder tier.** Hybrid retrieval saturates this eval at document level.
+  Multi-hop questions, or a corpus an order of magnitude larger, would make it
+  discriminate again. A benchmark everything passes has stopped working.
+- **Cost and latency per answer.** Seconds and tokens per question, next to the
+  quality numbers, because a 2% quality gain that doubles latency is not a gain.
+
 ## Roadmap
 
 - [x] Scaffold, CI, packaging
@@ -220,4 +252,5 @@ machine. Swapping the corpus is a deliberate change with a new eval run.
 - [x] Grounded generation with citations (extractive baseline; model runs pending a key)
 - [x] Hybrid retrieval and reranking
 - [x] Demo app (`uvicorn app:app`, one page, one endpoint)
-- [ ] Deployed demo and v0.1
+- [ ] Deployed demo (one-click Render blueprint ready, not yet deployed)
+- [x] v0.1 tag

@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: rag-eval-lab
+    runtime: docker
+    plan: free
+    healthCheckPath: /
+    autoDeployTrigger: off
