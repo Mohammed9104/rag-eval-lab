@@ -59,7 +59,7 @@ PAGE = """<!doctype html>
     <input type="text" id="q" placeholder="How do you keep a retriever from citing lookalike passages?" autofocus>
     <button type="submit">Ask</button>
   </form>
-  <div id="answer" class="muted">Answers cite the passage they came from. If the corpus does not contain it, the answer says so.</div>
+  <div id="answer" class="muted">Answers cite the passage they came from. The baseline behind this page is extractive: it quotes, it does not compose.</div>
   <div id="sources"></div>
 <script>
 const form = document.getElementById('f');

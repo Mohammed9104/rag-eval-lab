@@ -3,9 +3,9 @@
   "k": 5,
   "chunks": 491,
   "scores": {
-    "hit@1": 0.9166666666666666,
+    "hit@1": 0.9125,
     "hit@5": 1.0,
-    "mrr": 0.9555555555555556,
+    "mrr": 0.9483333333333334,
     "by_tier": {
       "paraphrase": {
         "hit@1": 0.9,
@@ -16,13 +16,18 @@
         "hit@1": 0.925,
         "hit@5": 1.0,
         "mrr": 0.9625
+      },
+      "twin": {
+        "hit@1": 0.9,
+        "hit@5": 1.0,
+        "mrr": 0.9266666666666666
       }
     }
   },
   "passage_scores": {
-    "hit@1": 0.7333333333333333,
-    "hit@5": 0.9333333333333333,
-    "mrr": 0.8180555555555555
+    "hit@1": 0.75,
+    "hit@5": 0.95,
+    "mrr": 0.8295833333333333
   },
   "detail": [
     {
@@ -444,6 +449,146 @@
       "gold_doc_id": "2612.25581v1",
       "rank": 1,
       "top_chunk": "2612.25581v1#1"
+    },
+    {
+      "qid": "q61",
+      "question": "In generative recommendation with shared discrete tokens, from what perspective is the question asked of when a model should generalize and when it should remember?",
+      "gold_doc_id": "2612.28748v1",
+      "rank": 1,
+      "top_chunk": "2612.28748v1#0"
+    },
+    {
+      "qid": "q62",
+      "question": "What module does the semantic-ID recommender add to recover the transition patterns it forgets?",
+      "gold_doc_id": "2612.21865v1",
+      "rank": 1,
+      "top_chunk": "2612.21865v1#0"
+    },
+    {
+      "qid": "q63",
+      "question": "How much unified memory did the single-laptop evaluation of the Turkish 9B base model use?",
+      "gold_doc_id": "2612.28947v1",
+      "rank": 1,
+      "top_chunk": "2612.28947v1#0"
+    },
+    {
+      "qid": "q64",
+      "question": "How many Turkish and English benchmarks is the Bilge base model compared on under the independent protocol?",
+      "gold_doc_id": "2612.28365v1",
+      "rank": 1,
+      "top_chunk": "2612.28365v1#0"
+    },
+    {
+      "qid": "q65",
+      "question": "What does the open-ended medical QA evaluation framework measure beyond factual correctness?",
+      "gold_doc_id": "2612.28533v1",
+      "rank": 1,
+      "top_chunk": "2612.28533v1#0"
+    },
+    {
+      "qid": "q66",
+      "question": "What kind of abilities does the diagnostic medical QA framework measure instead of a single accuracy number?",
+      "gold_doc_id": "2612.27998v1",
+      "rank": 5,
+      "top_chunk": "2612.29148v1#2"
+    },
+    {
+      "qid": "q67",
+      "question": "What grows with elapsed session time in full-duplex speech models even during silence?",
+      "gold_doc_id": "2612.29415v1",
+      "rank": 1,
+      "top_chunk": "2612.29415v1#0"
+    },
+    {
+      "qid": "q68",
+      "question": "What clock does the full-duplex model built from Qwen3-4B run on?",
+      "gold_doc_id": "2612.28729v1",
+      "rank": 1,
+      "top_chunk": "2612.28729v1#2"
+    },
+    {
+      "qid": "q69",
+      "question": "Why does teacher-forced next-token prediction not optimize the multi-positive ranking objective that semantic-ID retrieval serving requires?",
+      "gold_doc_id": "2612.27573v1",
+      "rank": 1,
+      "top_chunk": "2612.27573v1#0"
+    },
+    {
+      "qid": "q70",
+      "question": "What happens when a residual-quantized autoencoder assigns the same semantic ID to several items?",
+      "gold_doc_id": "2612.27569v1",
+      "rank": 1,
+      "top_chunk": "2612.27569v1#0"
+    },
+    {
+      "qid": "q71",
+      "question": "What does the two-level listwise reranker use to select evidence inside long documents?",
+      "gold_doc_id": "2612.29110v1",
+      "rank": 1,
+      "top_chunk": "2612.29110v1#0"
+    },
+    {
+      "qid": "q72",
+      "question": "Which decision model is the cheapest reranker tested across TREC DL, BEIR, BRIGHT and Mr. TyDi?",
+      "gold_doc_id": "2612.22833v1",
+      "rank": 1,
+      "top_chunk": "2612.22833v1#0"
+    },
+    {
+      "qid": "q73",
+      "question": "What do existing temporal alignment methods for ordered video event retrieval score events by?",
+      "gold_doc_id": "2612.22770v1",
+      "rank": 1,
+      "top_chunk": "2612.22770v1#0"
+    },
+    {
+      "qid": "q74",
+      "question": "What does HAMR support for CPU and GPU configurations in known-item video search?",
+      "gold_doc_id": "2612.22728v1",
+      "rank": 1,
+      "top_chunk": "2612.22728v1#0"
+    },
+    {
+      "qid": "q75",
+      "question": "On FiQA, how much does fine-tuning a compact MiniLM reranker improve nDCG@10 over its pretrained starting point?",
+      "gold_doc_id": "2612.23681v1",
+      "rank": 3,
+      "top_chunk": "2612.22833v1#0"
+    },
+    {
+      "qid": "q76",
+      "question": "How many articles from Turkish legal instruments does the TR-FinReg benchmark contain?",
+      "gold_doc_id": "2612.25729v1",
+      "rank": 1,
+      "top_chunk": "2612.25729v1#0"
+    },
+    {
+      "qid": "q77",
+      "question": "What must an evaluation framework for long-running agents persist in order to handle interruptions?",
+      "gold_doc_id": "2612.28044v1",
+      "rank": 1,
+      "top_chunk": "2612.28044v1#0"
+    },
+    {
+      "qid": "q78",
+      "question": "What does a multi-step tool-use agent need before it can determine how it uses an intermediate result?",
+      "gold_doc_id": "2612.28010v1",
+      "rank": 1,
+      "top_chunk": "2612.28010v1#0"
+    },
+    {
+      "qid": "q79",
+      "question": "What balanced accuracy does the model reach predicting the 20-day direction of the 10-year Japanese government bond yield from masked news?",
+      "gold_doc_id": "2612.28838v1",
+      "rank": 1,
+      "top_chunk": "2612.28838v1#0"
+    },
+    {
+      "qid": "q80",
+      "question": "Why can a small numerical error fail to show whether a model tracks short-term movements in a slowly moving series?",
+      "gold_doc_id": "2612.27852v1",
+      "rank": 1,
+      "top_chunk": "2612.27852v1#2"
     }
   ]
 }

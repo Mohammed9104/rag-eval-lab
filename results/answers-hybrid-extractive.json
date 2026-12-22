@@ -2,9 +2,9 @@
   "summary": {
     "retriever": "hybrid",
     "generator": "extractive",
-    "questions": 60,
-    "citation_accuracy": 1.0,
-    "answer_contains": 0.7166666666666667,
+    "questions": 80,
+    "citation_accuracy": 0.9875,
+    "answer_contains": 0.725,
     "not_found_rate": 0.0
   },
   "by_tier": {
@@ -14,6 +14,10 @@
     },
     "precise": {
       "citation_accuracy": 1.0,
+      "answer_contains": 0.75
+    },
+    "twin": {
+      "citation_accuracy": 0.95,
       "answer_contains": 0.75
     }
   },
@@ -676,6 +680,226 @@
       ],
       "citation_correct": true,
       "answer_correct": true,
+      "not_found": false
+    },
+    {
+      "qid": "q61",
+      "tier": "twin",
+      "answer": "This raises a key question: when should a generative recommender generalize, and when should it remember? Modern generative recommendation (GR) is largely built around generalization: semantic IDs (SIDs) allow related items to share discrete tokens and transfer knowledge across items. [2612.28748v1#0]",
+      "cited": [
+        "2612.28748v1#0"
+      ],
+      "citation_correct": true,
+      "answer_correct": false,
+      "not_found": false
+    },
+    {
+      "qid": "q62",
+      "tier": "twin",
+      "answer": "Autoregressive generative recommendation (AGR) based on semantic IDs (SIDs) promotes knowledge sharing and generalization via shared tokens but may hinder transition pattern memorization due to weaker item distinctions. To this end, we propose TMGRec, comprising TMGRec-B and a collaborative retrieval-augmented generation module CRAG. [2612.21865v1#0]",
+      "cited": [
+        "2612.21865v1#0"
+      ],
+      "citation_correct": true,
+      "answer_correct": true,
+      "not_found": false
+    },
+    {
+      "qid": "q63",
+      "tier": "twin",
+      "answer": "We evaluate the model on one laptop with 64 GB of unified memory and compare it with two base models of the same size, Gemma-2-9b and Qwen3-8B-Base, under one fixed protocol. [2612.28947v1#0]",
+      "cited": [
+        "2612.28947v1#0"
+      ],
+      "citation_correct": true,
+      "answer_correct": true,
+      "not_found": false
+    },
+    {
+      "qid": "q64",
+      "tier": "twin",
+      "answer": "The base model is compared with six peers on 13 Turkish and 7 English benchmarks (72,901 questions per model) with identical prompts, 32-bit scoring and paired tests corrected for multiple comparisons. We evaluate its three downloadable models, a 9-billion-parameter base model, a 27-billion-parameter translation model and a 1.3-billion-parameter embedding model, against open peers under one protocol. [2612.28365v1#0]",
+      "cited": [
+        "2612.28365v1#0"
+      ],
+      "citation_correct": true,
+      "answer_correct": true,
+      "not_found": false
+    },
+    {
+      "qid": "q65",
+      "tier": "twin",
+      "answer": "However, existing evaluation approaches for medical QA often rely on narrow benchmark datasets and limited automatic metrics that fail to assess critical aspects of model responses, including reasoning quality, factual correctness, and uncertainty. This paper presents a comprehensive benchmarking and evaluation framework for assessing LLM performance in open-ended medication-related QA. [2612.28533v1#0]",
+      "cited": [
+        "2612.28533v1#0"
+      ],
+      "citation_correct": true,
+      "answer_correct": true,
+      "not_found": false
+    },
+    {
+      "qid": "q66",
+      "tier": "twin",
+      "answer": "Evaluation of 11 general-purpose and medical LLMs reveals a substantial gap between diagnostic accuracy and the ability to capture expert reasoning. The leading model achieves 76.7% top-5 diagnostic accuracy but only 33.3% reasoning comprehensiveness. [2612.29148v1#2]",
+      "cited": [
+        "2612.29148v1#2"
+      ],
+      "citation_correct": false,
+      "answer_correct": false,
+      "not_found": false
+    },
+    {
+      "qid": "q67",
+      "tier": "twin",
+      "answer": "Full-duplex spoken dialogue models listen and speak at once, and every audio frame of both speakers appends key-value states to the cache, so its memory grows with elapsed session time, even during silence, rather than only with the amount of speech exchanged. We first analyze what this cache holds on two full-duplex models, MiniCPM-o 4.5 and Raon-SpeechChat. [2612.29415v1#0]",
+      "cited": [
+        "2612.29415v1#0"
+      ],
+      "citation_correct": true,
+      "answer_correct": true,
+      "not_found": false
+    },
+    {
+      "qid": "q68",
+      "tier": "twin",
+      "answer": "We present Duplex-Qwen3-4B, a full-duplex language model built from Qwen3-4B-Instruct-2507 that runs on an 80 ms clock. [2612.28729v1#0]",
+      "cited": [
+        "2612.28729v1#0"
+      ],
+      "citation_correct": true,
+      "answer_correct": true,
+      "not_found": false
+    },
+    {
+      "qid": "q69",
+      "tier": "twin",
+      "answer": "NTP therefore does not generally optimize the multi-positive item-ranking objective that serving ultimately requires. Semantic-ID (SID) generative retrieval is trained by teacher-forced next-token prediction (NTP), yet serving returns ranked items after finite beam search and SID-to-item grounding, often with several relevant items per history. [2612.27573v1#0]",
+      "cited": [
+        "2612.27573v1#0"
+      ],
+      "citation_correct": true,
+      "answer_correct": true,
+      "not_found": false
+    },
+    {
+      "qid": "q70",
+      "tier": "twin",
+      "answer": "Generative retrieval and recommendation models decode semantic IDs (SIDs), short code sequences produced by a residual-quantized autoencoder (RQ-VAE). An RQ-VAE can assign the same SID to several items, including items unseen during training. [2612.27569v1#0]",
+      "cited": [
+        "2612.27569v1#0"
+      ],
+      "citation_correct": true,
+      "answer_correct": false,
+      "not_found": false
+    },
+    {
+      "qid": "q71",
+      "tier": "twin",
+      "answer": "We propose J2List, a training-free, two-level listwise reranker using the JEV decision model. Long-document reranking requires identifying relevant evidence and comparing documents, but independently scoring every block incurs substantial inference overhead. [2612.29110v1#0]",
+      "cited": [
+        "2612.29110v1#0"
+      ],
+      "citation_correct": true,
+      "answer_correct": false,
+      "not_found": false
+    },
+    {
+      "qid": "q72",
+      "tier": "twin",
+      "answer": "TyDi, the cheapest tested decision model, pplx-decider, exceeds Cohere Rerank 5 Pro and Voyage rerank-3, two hosted pointwise rerankers from fall 2026, by 1.8 and 0.6 points in four-benchmark average nDCG@10, respectively, at only 59% and 52% of their API cost. Across TREC DL, BEIR, BRIGHT, and Mr. [2612.22833v1#0]",
+      "cited": [
+        "2612.22833v1#0"
+      ],
+      "citation_correct": true,
+      "answer_correct": true,
+      "not_found": false
+    },
+    {
+      "qid": "q73",
+      "tier": "twin",
+      "answer": "Existing temporal alignment methods score events by visual similarity only, so an event defined by a caption or a spoken phrase cannot be represented, and they align per-event candidates, so one weakly retrieved event can discard the correct video. [2612.22770v1#0]",
+      "cited": [
+        "2612.22770v1#0"
+      ],
+      "citation_correct": true,
+      "answer_correct": true,
+      "not_found": false
+    },
+    {
+      "qid": "q74",
+      "tier": "twin",
+      "answer": "Interactive known-item search seeks an exact video moment under time and hardware constraints. Hardware Adaptive Multimodal Retrieval (HAMR) supports CPU and GPU configurations with optional vision-language reranking. [2612.22728v1#0]",
+      "cited": [
+        "2612.22728v1#0"
+      ],
+      "citation_correct": true,
+      "answer_correct": true,
+      "not_found": false
+    },
+    {
+      "qid": "q75",
+      "tier": "twin",
+      "answer": "On FiQA, an open-corpus benchmark, fine-tuning a compact MiniLM reranker yields limited gains over its pretrained starting point (at most 0.351 versus 0.347 nDCG@10), consistent with limits on both evidence accessibility and supervision: a quarter of test queries have no labeled relevant passage among their BM25 top-100 candidates, and 98.7% of those candidates are unlabeled. [2612.23681v1#0]",
+      "cited": [
+        "2612.23681v1#0"
+      ],
+      "citation_correct": true,
+      "answer_correct": true,
+      "not_found": false
+    },
+    {
+      "qid": "q76",
+      "tier": "twin",
+      "answer": "TR-FinReg contains 1305 generated questions and 5795 articles from 173 legal instruments. We introduce TR-FinReg, a retrieval benchmark for Turkish financial legislation. [2612.25729v1#0]",
+      "cited": [
+        "2612.25729v1#0"
+      ],
+      "citation_correct": true,
+      "answer_correct": true,
+      "not_found": false
+    },
+    {
+      "qid": "q77",
+      "tier": "twin",
+      "answer": "As single-task agent runtimes stretch over hours, evaluation frameworks must support comparisons across models, harnesses, and environments under fixed tasks and grading criteria while persisting execution state to handle interruptions and enable process reuse. We propose ageval, a composable and durable framework for evaluating long-running agents. [2612.28044v1#0]",
+      "cited": [
+        "2612.28044v1#0"
+      ],
+      "citation_correct": true,
+      "answer_correct": true,
+      "not_found": false
+    },
+    {
+      "qid": "q78",
+      "tier": "twin",
+      "answer": "A multi-step tool-use LLM agent must end a step before any operation with an observation dependency: it cannot determine how it uses an intermediate result until it observes that result. Fusing regardless removes those stops, but the agent then acts on evidence it has not seen. [2612.28010v1#0]",
+      "cited": [
+        "2612.28010v1#0"
+      ],
+      "citation_correct": true,
+      "answer_correct": true,
+      "not_found": false
+    },
+    {
+      "qid": "q79",
+      "tier": "twin",
+      "answer": "A common way to limit look-ahead bias in financial news backtests is to remove explicit dates, but even with dates removed, Claude Opus 5.5 predicts the 20-day direction of the 10-year Japanese government bond yield with 77.2% balanced accuracy on 300 market commentaries. [2612.28838v1#0]",
+      "cited": [
+        "2612.28838v1#0"
+      ],
+      "citation_correct": true,
+      "answer_correct": true,
+      "not_found": false
+    },
+    {
+      "qid": "q80",
+      "tier": "twin",
+      "answer": "Numerical accuracy alone can therefore conceal how finely a model's answers track a series; backtests relying on daily movements should test recall at that scale separately for each series and model. The five open-weight models reach only coarser tiers or show no detection, and the U.S.-Japan contrast replicates on disjoint dates for the two closed models tested. [2612.27852v1#2]",
+      "cited": [
+        "2612.27852v1#2"
+      ],
+      "citation_correct": true,
+      "answer_correct": false,
       "not_found": false
     }
   ]

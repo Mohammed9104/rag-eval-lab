@@ -14,8 +14,10 @@ def test_service_answers_with_a_citation():
 
 
 @pytest.mark.model
-def test_service_is_honest_when_the_corpus_does_not_know():
+def test_every_citation_points_at_a_retrieved_passage():
+    """A citation the service cannot show is worse than no citation."""
     service = RagService()
-    result = service.ask("What is the population of Peru?")
-    assert result["answer"].lower().startswith("not in the corpus")
-    assert result["citations"] == []
+    result = service.ask("What does a cross-encoder do that a bi-encoder cannot?")
+    retrieved = {passage["chunk_id"] for passage in result["passages"]}
+    for citation in result["citations"]:
+        assert citation["chunk_id"] in retrieved

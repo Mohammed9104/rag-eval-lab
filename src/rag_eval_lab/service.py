@@ -9,6 +9,7 @@ from rag_eval_lab.corpus import Chunk, build_chunks, load_corpus
 from rag_eval_lab.dense import DenseIndex
 from rag_eval_lab.generate import Answer, Passage, get_generator
 from rag_eval_lab.hybrid import reciprocal_rank_fusion
+from rag_eval_lab.rerank import CrossEncoderReranker
 
 
 @dataclass
@@ -16,6 +17,7 @@ class RagService:
     corpus_path: str = "data/corpus.jsonl"
     generator: str = "extractive"
     k: int = 5
+    rerank: bool = True
 
     def __post_init__(self) -> None:
         docs = load_corpus(self.corpus_path)
@@ -30,13 +32,21 @@ class RagService:
             [chunk.chunk_id for chunk in self.chunks],
             [f"{chunk.title}. {chunk.text}" for chunk in self.chunks],
         )
+        self.reranker = CrossEncoderReranker() if self.rerank else None
         self.generator_impl = get_generator(self.generator)
 
     def retrieve(self, question: str) -> list[Passage]:
         shortlist = max(self.k * 4, 20)
         lexical = [chunk_id for chunk_id, _ in self.lexical.search(question, k=shortlist)]
         semantic = [chunk_id for chunk_id, _ in self.dense.search(question, k=shortlist)]
-        fused = reciprocal_rank_fusion([lexical, semantic], limit=self.k)
+        fused = reciprocal_rank_fusion([lexical, semantic], limit=max(self.k * 4, 20))
+        if self.reranker is not None:
+            candidates = [
+                (chunk_id, f"{self.by_id[chunk_id].title}. {self.by_id[chunk_id].text}")
+                for chunk_id in fused
+                if chunk_id in self.by_id
+            ]
+            fused = self.reranker.rerank(question, candidates, limit=self.k)
         return [
             Passage(chunk_id=chunk_id, title=self.by_id[chunk_id].title, text=self.by_id[chunk_id].text)
             for chunk_id in fused

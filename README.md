@@ -22,14 +22,20 @@ model, so it is reported separately and the judge prompt ships with the repo.
 
 ## The eval set
 
-60 questions over the 194-document corpus, in two tiers:
+80 questions over the 194-document corpus, in three tiers:
 
 - **precise** (40): a fact-seeking question that names the thing it is about.
-  This is the easy tier. A lexical baseline can win it, and saying so is the
-  point: a benchmark nobody fails measures nothing.
+  The easy tier. A lexical baseline can win it, and saying so is the point: a
+  benchmark nobody fails measures nothing.
 - **paraphrase** (20): the same kind of request written the way a person would
-  write it, without the paper's own vocabulary. This is the tier where
-  retrieval methods separate.
+  write it, without the paper's own vocabulary. This is where retrieval methods
+  separate.
+- **twin** (20): questions about papers that have a near-duplicate sibling in the
+  corpus. The pairs were found by nearest-neighbour search over the embeddings,
+  not picked by hand, and every one sits at 0.86-0.93 cosine similarity: two
+  papers on generative recommendation with semantic IDs, two independent
+  evaluations of the same Turkish model family, two rerankers built on the same
+  decision model. Retrieval has to tell siblings apart, not just find the topic.
 
 Every question is checked by a test: the gold document must exist and the
 expected answer string must appear in it, so a question cannot silently grade
@@ -44,62 +50,76 @@ Two levels are reported, because they answer different questions:
 - **passage**: was the specific passage that contains the answer in the top k?
   This is the number that matters, because it is what gets cited.
 
-k=5, 491 chunks, 60 questions. Measured with `python scripts/run_eval.py`.
+k=5, 491 chunks, 80 questions. Measured with `python scripts/run_eval.py`.
 
 | Run | tier | hit@1 | hit@5 | MRR |
 | --- | --- | --- | --- | --- |
-| BM25 | all | 0.917 | 0.967 | 0.936 |
+| BM25 | all | 0.938 | 0.975 | 0.952 |
 | BM25 | precise | 1.000 | 1.000 | 1.000 |
 | BM25 | paraphrase | 0.750 | 0.900 | 0.808 |
-| dense (bge-small) | all | 0.917 | 1.000 | 0.956 |
+| BM25 | twin | 1.000 | 1.000 | 1.000 |
+| dense (bge-small) | all | 0.912 | 1.000 | 0.948 |
 | dense (bge-small) | precise | 0.925 | 1.000 | 0.963 |
 | dense (bge-small) | paraphrase | 0.900 | 1.000 | 0.942 |
-| hybrid (RRF) | all | 1.000 | 1.000 | 1.000 |
+| dense (bge-small) | twin | 0.900 | 1.000 | 0.927 |
+| hybrid (RRF) | all | 0.988 | 1.000 | 0.992 |
 | hybrid (RRF) | precise | 1.000 | 1.000 | 1.000 |
 | hybrid (RRF) | paraphrase | 1.000 | 1.000 | 1.000 |
-| hybrid + rerank | all | 0.967 | 0.983 | 0.975 |
+| hybrid (RRF) | twin | 0.950 | 1.000 | 0.967 |
+| hybrid + rerank | all | 0.975 | 0.988 | 0.981 |
 | hybrid + rerank | precise | 1.000 | 1.000 | 1.000 |
 | hybrid + rerank | paraphrase | 0.900 | 0.950 | 0.925 |
+| hybrid + rerank | twin | 1.000 | 1.000 | 1.000 |
 
 Passage level:
 
 | Run | tier | hit@1 | hit@5 | MRR |
 | --- | --- | --- | --- | --- |
-| BM25 | all | 0.833 | 0.900 | 0.860 |
+| BM25 | all | 0.875 | 0.925 | 0.895 |
 | BM25 | paraphrase | 0.650 | 0.800 | 0.704 |
-| dense (bge-small) | all | 0.733 | 0.933 | 0.818 |
+| BM25 | twin | 1.000 | 1.000 | 1.000 |
+| dense (bge-small) | all | 0.750 | 0.950 | 0.830 |
 | dense (bge-small) | paraphrase | 0.700 | 0.950 | 0.796 |
-| hybrid (RRF) | all | 0.850 | 0.933 | 0.886 |
+| dense (bge-small) | twin | 0.800 | 1.000 | 0.864 |
+| hybrid (RRF) | all | 0.863 | 0.950 | 0.900 |
 | hybrid (RRF) | paraphrase | 0.800 | 0.900 | 0.850 |
-| hybrid + rerank | all | 0.900 | 0.933 | 0.917 |
+| hybrid (RRF) | twin | 0.900 | 1.000 | 0.942 |
+| hybrid + rerank | all | 0.925 | 0.950 | 0.938 |
 | hybrid + rerank | paraphrase | 0.800 | 0.900 | 0.850 |
+| hybrid + rerank | twin | 1.000 | 1.000 | 1.000 |
 
 What the numbers say, in the order they convinced me:
 
-**BM25 and dense fail in opposite places.** BM25 saturates the precise tier
-(1.000) and drops to 0.750 on paraphrase; dense does the reverse, 0.900 on
-paraphrase and 0.925 on precise. Each one wins the tier the other loses.
+**BM25 and dense fail in opposite places.** BM25 saturates the precise tier and
+drops to 0.750 on paraphrase; dense does the reverse, 0.900 on paraphrase and
+0.925 on precise. Each one wins the tier the other loses.
 
 **Fusion fixes both.** Reciprocal rank fusion of the two rankings reaches 1.000
-document hit@1 on every tier. RRF is used instead of score normalisation
-because BM25 scores and cosine similarities are on different scales and neither
-is calibrated; RRF only reads rank position, so it needs no tuning.
+on precise and paraphrase. RRF is used instead of score normalisation because
+BM25 scores and cosine similarities are on different scales and neither is
+calibrated; RRF only reads rank position, so it needs no tuning.
 
-**Document hit@1 was hiding the real difference.** At passage level, hybrid is
-0.850 against BM25's 0.833 and dense's 0.733. The document metric made dense
-look equal to BM25 when it was 10 points worse at finding the passage that
-actually holds the answer. That is why both levels are reported.
+**Near-duplicates punish the embeddings, not the keywords.** On the twin tier
+BM25 is perfect, 1.000 at both levels, while dense drops to 0.900 documents and
+0.800 passages: two papers about the same idea land almost on top of each other
+in vector space. Fusion splits the difference and lands at 0.950, worse than
+BM25 alone on that tier. This is the finding that stopped me assuming hybrid is
+strictly better than both of its parts.
 
-**Reranking trades a document for a passage.** The cross-encoder lifts passage
-hit@1 from 0.850 to 0.900, and costs three document-level misses, dropping
-document hit@1 from 1.000 to 0.967. It reads question and passage together and
-prefers passages that read like answers, which can pull a different paper above
-the gold one. For a citation-based system that is a defensible trade, but it is
-a trade, and the default here stays hybrid without reranking until a generator
-is in place to judge the difference end to end.
+**Reranking earns its place here.** Once the eval had twins in it, the
+cross-encoder lifted passage hit@1 from 0.863 to 0.925 and fixed the twin tier
+outright, at a cost of 1.3 points of document hit@1 (0.988 to 0.975). On the
+earlier, easier set it looked like a wash, which is why the harder tier came
+before more features: a benchmark everything saturates cannot tell you what to
+build next.
 
-Reranking is also the slowest stage: the two reranked runs above take about a
-minute each on two CPU cores, against two seconds for the first-stage runs.
+**Document hit@1 hides the real difference.** At passage level hybrid is 0.863
+against BM25's 0.875 and dense's 0.750. The document metric made dense look
+close to BM25 when it was 12 points worse at finding the passage that holds the
+answer.
+
+Reranking is also the slowest stage: the reranked run takes about 80 seconds on
+two CPU cores, against three seconds for the first-stage runs.
 
 ## Answers, not just retrieval
 
@@ -111,15 +131,18 @@ the gold document.
 
 | Run | tier | citation_accuracy | answer_contains |
 | --- | --- | --- | --- |
-| hybrid + extractive | all | 1.000 | 0.717 |
+| hybrid + extractive | all | 0.988 | 0.725 |
 | hybrid + extractive | paraphrase | 1.000 | 0.650 |
 | hybrid + extractive | precise | 1.000 | 0.750 |
-| BM25 + extractive | all | 0.917 | 0.717 |
+| hybrid + extractive | twin | 0.950 | 0.750 |
+| BM25 + extractive | all | 0.938 | 0.750 |
 | BM25 + extractive | paraphrase | 0.750 | 0.550 |
 | BM25 + extractive | precise | 1.000 | 0.800 |
-| dense + extractive | all | 0.917 | 0.633 |
+| BM25 + extractive | twin | 1.000 | 0.850 |
+| dense + extractive | all | 0.912 | 0.637 |
 | dense + extractive | paraphrase | 0.900 | 0.600 |
 | dense + extractive | precise | 0.925 | 0.650 |
+| dense + extractive | twin | 0.900 | 0.650 |
 
 The extractive generator is the floor, and it is deliberately dumb: it answers
 with the best-matching sentence of the **top-ranked** passage and cites it. It
@@ -127,7 +150,7 @@ does not re-rank the passages, so citation accuracy equals document hit@1 by
 construction: with hybrid retrieval it cites the right paper every time, and
 with dense retrieval it inherits dense's 0.917.
 
-The weaker number is answer coverage: 0.717 even with perfect citations,
+The weaker number is answer coverage: 0.725 even with near-perfect citations,
 because a source sentence rarely contains the exact expected answer string. That
 gap is what a model has to earn, and now there is a number to hold it to.
 
@@ -162,9 +185,12 @@ uvicorn app:app --reload      # http://127.0.0.1:8000
 ```
 
 One page, one endpoint. The index is built at startup, so the first request
-after boot is the slow one. Every answer shows the passages it cited, with links
-to the papers, and says "not in the corpus" when the corpus does not contain the
-answer rather than guessing.
+after boot is the slow one, and each answer takes about a second because it is
+reranked. Every answer shows the passages it cited, with links to the papers.
+The demo runs on the extractive baseline, so it quotes a source sentence rather
+than composing an answer; it says "not in the corpus" only when nothing in the
+retrieved passages shares a term with the question, which is a weaker guarantee
+than a model would give.
 
 ## Deploy
 
@@ -237,9 +263,10 @@ machine. Swapping the corpus is a deliberate change with a new eval run.
   right one. It does not say the answer is supported by the passage it cites.
   That needs a judge model and a prompt worth trusting, which is a small project
   of its own.
-- **A harder tier.** Hybrid retrieval saturates this eval at document level.
-  Multi-hop questions, or a corpus an order of magnitude larger, would make it
-  discriminate again. A benchmark everything passes has stopped working.
+- **A multi-hop tier.** The twin tier broke the saturation, but every question
+  still needs one paper. Questions that need two documents chained together
+  would test the retriever and the generator differently, and the eval schema
+  currently assumes a single gold document.
 - **Cost and latency per answer.** Seconds and tokens per question, next to the
   quality numbers, because a 2% quality gain that doubles latency is not a gain.
 
